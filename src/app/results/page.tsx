@@ -7,11 +7,12 @@ import { Sparkles } from "@/components/Sparkles";
 import { GlassContainer } from "@/components/GlassContainer";
 import { Button } from "@/components/ui/button";
 import { Trophy, Share2, RefreshCcw, Sparkle, Star, Crown, ChevronDown, ChevronUp } from "lucide-react";
-import { AestheticCategory, QuizResult, AestheticDetail } from "@/lib/types";
+import { QuizResult, AestheticDetail } from "@/lib/types";
 import { generateAestheticDnaAnalysis } from "@/ai/flows/generate-aesthetic-dna-analysis";
 import { AESTHETICS } from "@/lib/data/aesthetics";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
 
 export default function ResultsPage() {
   const router = useRouter();
@@ -71,7 +72,6 @@ export default function ResultsPage() {
   }).sort((a, b) => b.percent - a.percent);
 
   const topThree = allAesthetics.slice(0, 3);
-  const rest = allAesthetics.slice(3);
 
   return (
     <main className="min-h-screen py-20 px-6 relative bg-background/50">
@@ -92,17 +92,12 @@ export default function ResultsPage() {
 
         {/* Podium Layout */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24 items-end">
-          {/* Silver - Rank 2 */}
           <div className="order-2 md:order-1">
             <ResultPodiumCard aesthetic={topThree[1]} rank={2} color="slate" />
           </div>
-
-          {/* Gold - Rank 1 */}
           <div className="order-1 md:order-2 transform md:scale-110 md:-translate-y-6">
             <ResultPodiumCard aesthetic={topThree[0]} rank={1} color="amber" />
           </div>
-
-          {/* Bronze - Rank 3 */}
           <div className="order-3">
             <ResultPodiumCard aesthetic={topThree[2]} rank={3} color="orange" />
           </div>
@@ -148,7 +143,7 @@ export default function ResultsPage() {
             {allAesthetics.map((a, i) => (
               <ExpandableAestheticCard 
                 key={a.id} 
-                aesthetic={a} 
+                aesthetic={a as any} 
                 isExpanded={expandedId === a.id}
                 onToggle={() => setExpandedId(expandedId === a.id ? null : a.id)}
                 rank={i + 1}
@@ -230,29 +225,21 @@ function ExpandableAestheticCard({ aesthetic, isExpanded, onToggle, rank }: { ae
 
       {isExpanded && (
         <div className="p-10 pt-0 border-t border-white/10 animate-in fade-in slide-in-from-top-4 duration-500">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mt-10">
-            {/* Main Sections */}
-            <Section title="Overview" content={aesthetic.overview} className="md:col-span-2 lg:col-span-3" />
-            <Section title="Personality" content={aesthetic.personality} />
-            <Section title="Color Palette" list={aesthetic.colorPalette} isColors />
-            <Section title="Fashion" list={aesthetic.fashion} />
-            <Section title="Accessories" list={aesthetic.accessories} />
-            <Section title="Hairstyles" list={aesthetic.hairstyles} />
-            <Section title="Makeup" list={aesthetic.makeup} />
-            <Section title="Room Decor" list={aesthetic.roomDecor} />
-            <Section title="Music" list={aesthetic.music} />
-            <Section title="Books" list={aesthetic.books} />
-            <Section title="Movies & TV" list={aesthetic.moviesTv} />
-            <Section title="Anime" list={aesthetic.anime} />
-            <Section title="Games" list={aesthetic.games} />
-            <Section title="Dream Vacation" content={aesthetic.dreamVacation} />
-            <Section title="Hobbies" list={aesthetic.hobbies} />
-            <Section title="Flowers" list={aesthetic.flowers} />
-            <Section title="Drinks" list={aesthetic.drinks} />
-            <Section title="Desserts" list={aesthetic.desserts} />
-            <Section title="Favorite Season" content={aesthetic.favoriteSeason} />
-            <Section title="Favorite Weather" content={aesthetic.favoriteWeather} />
-            <Section title="Inspirational Quote" content={aesthetic.quote} className="md:col-span-2 lg:col-span-3 italic text-xl border-l-4 border-primary/20 pl-6" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 mt-10">
+            <Section title="💖 Description" content={aesthetic.description} className="md:col-span-2" />
+            <Section title="🎨 Color Palette" list={aesthetic.colorPalette} isColors />
+            <Section title="👗 Outfit Ideas" list={aesthetic.fashion} />
+            <Section title="💄 Makeup" list={aesthetic.makeup} />
+            <Section title="👜 Accessories" list={aesthetic.accessories} />
+            <Section title="🎵 Playlist Vibe" list={aesthetic.music} />
+            <Section title="📚 Books" list={aesthetic.books} />
+            <Section title="🎬 Movies" list={aesthetic.moviesTv} />
+            <Section title="🏡 Room Inspiration" list={aesthetic.roomDecor} />
+            <Section title="🛍️ Shopping Suggestions" list={aesthetic.shoppingSuggestions} className="md:col-span-2" />
+            
+            <div className="md:col-span-2 mt-4 p-6 rounded-3xl bg-primary/5 border border-primary/10 italic text-xl font-headline text-center text-primary/80">
+              "{aesthetic.quote}"
+            </div>
           </div>
         </div>
       )}
@@ -263,21 +250,23 @@ function ExpandableAestheticCard({ aesthetic, isExpanded, onToggle, rank }: { ae
 function Section({ title, content, list, className, isColors }: { title: string, content?: string, list?: string[], className?: string, isColors?: boolean }) {
   return (
     <div className={cn("space-y-3", className)}>
-      <h5 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground opacity-50">{title}</h5>
+      <h5 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground flex items-center gap-2">
+        {title}
+      </h5>
       {content && <p className="text-muted-foreground leading-relaxed">{content}</p>}
       {list && !isColors && (
         <div className="flex flex-wrap gap-2">
           {list.map(item => (
-            <span key={item} className="px-3 py-1 rounded-full glass text-xs font-medium border-white/10">{item}</span>
+            <Badge key={item} variant="secondary" className="glass py-1.5 px-4 border-none text-xs rounded-xl">{item}</Badge>
           ))}
         </div>
       )}
       {list && isColors && (
-        <div className="flex gap-2">
+        <div className="flex gap-4">
           {list.map(color => (
             <div 
               key={color} 
-              className="w-8 h-8 rounded-full border border-white/20 shadow-inner" 
+              className="w-10 h-10 rounded-full border border-white/20 shadow-inner" 
               style={{ backgroundColor: color }}
               title={color}
             />

@@ -35,6 +35,7 @@ export interface AestheticDetail {
   favoriteSeason: string;
   favoriteWeather: string;
   quote: string;
+  shoppingSuggestions: string[];
 }
 
 export interface QuizQuestion {

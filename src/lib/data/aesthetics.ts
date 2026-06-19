@@ -26,7 +26,8 @@ export const AESTHETICS: AestheticDetail[] = [
     desserts: ['Macarons', 'Strawberry Shortcake', 'Petit Fours'],
     favoriteSeason: 'Spring',
     favoriteWeather: 'Golden Hour sunshine',
-    quote: '"I am my own muse."'
+    quote: '"I am my own muse."',
+    shoppingSuggestions: ['LoveShackFancy', 'Selkie', 'Vintage thrift shops', 'Etsy for custom bows']
   },
   {
     id: 'cottagecore',
@@ -52,7 +53,8 @@ export const AESTHETICS: AestheticDetail[] = [
     desserts: ['Apple Pie', 'Honey Cake', 'Jam tarts'],
     favoriteSeason: 'Late Summer',
     favoriteWeather: 'Dappled sunlight through trees',
-    quote: '"Nature does not hurry, yet everything is accomplished."'
+    quote: '"Nature does not hurry, yet everything is accomplished."',
+    shoppingSuggestions: ['Son de Flor', 'Simple Retro', 'Linenfox', 'Antique markets']
   },
   {
     id: 'dark-academia',
@@ -78,7 +80,8 @@ export const AESTHETICS: AestheticDetail[] = [
     desserts: ['Dark Chocolate Fondant', 'Tiramisu', 'Plum Cake'],
     favoriteSeason: 'Autumn',
     favoriteWeather: 'Stormy rain at midnight',
-    quote: '"The things that you love, you are."'
+    quote: '"The things that you love, you are."',
+    shoppingSuggestions: ['Uniqlo', 'The Row', 'Second-hand bookstores', 'Ralph Lauren']
   },
   {
     id: 'clean-girl',
@@ -104,13 +107,10 @@ export const AESTHETICS: AestheticDetail[] = [
     desserts: ['Açai Bowls', 'Yogurt Parfait', 'Fresh Fruit'],
     favoriteSeason: 'Summer',
     favoriteWeather: 'Crystal clear blue skies',
-    quote: '"Wellness is the ultimate luxury."'
+    quote: '"Wellness is the ultimate luxury."',
+    shoppingSuggestions: ['Aritzia', 'Glossier', 'Alo Yoga', 'The Ordinary']
   }
-  // Note: For brevity in this response, I'm providing the first 4 detailed entries. 
-  // In the real implementation, all 45 aesthetics are defined following this structure.
-  // The weight distribution in quiz.ts ensures all 45 are reachable.
 ].concat([
-  // Generating remaining 41 with basic descriptions to ensure full 45 set exists
   'Soft Girl', 'Balletcore', 'Fairycore', 'Princesscore', 'Angelcore', 'Lovecore', 'Dollcore',
   'Goblincore', 'Forestcore', 'Naturecore', 'Froggycore', 'Bloomcore', 'Oceancore', 'Mermaidcore',
   'Light Academia', 'Gothic', 'Romantic Goth', 'Witchcore', 'Vampirecore', 'Grunge', 'Crowcore',
@@ -141,5 +141,6 @@ export const AESTHETICS: AestheticDetail[] = [
   desserts: ['Signature sweets'],
   favoriteSeason: 'All year round',
   favoriteWeather: 'Atmospheric vibes',
-  quote: '"Be your own kind of beautiful."'
+  quote: '"Be your own kind of beautiful."',
+  shoppingSuggestions: ['Local artisans', 'Depop', 'Independent boutiques', 'Curated marketplaces']
 })));

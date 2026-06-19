@@ -17,6 +17,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
 
 export default function AtlasPage() {
   const [search, setSearch] = useState("");
@@ -75,10 +76,6 @@ export default function AtlasPage() {
                     variant="secondary" 
                     size="sm"
                     className="rounded-full bg-primary/20 text-primary hover:bg-primary/30 border-none transition-all"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelected(aesthetic);
-                    }}
                   >
                     Discover
                   </Button>
@@ -107,7 +104,7 @@ export default function AtlasPage() {
 
       {/* Detail Dialog */}
       <Dialog open={!!selected} onOpenChange={(open) => !open && setSelected(null)}>
-        <DialogContent className="max-w-3xl rounded-[2.5rem] p-0 overflow-hidden glass border-white/20 max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-4xl rounded-[2.5rem] p-0 overflow-hidden glass border-white/20 max-h-[90vh] overflow-y-auto">
           {selected && (
             <div className="relative">
               <div className="h-48 bg-gradient-to-r from-primary/30 to-secondary/30 relative">
@@ -122,55 +119,33 @@ export default function AtlasPage() {
                 </Button>
               </div>
               
-              <div className="px-6 md:px-10 pb-10 -mt-10 relative">
+              <div className="px-6 md:px-10 pb-16 -mt-10 relative">
                 <div className="w-24 h-24 rounded-3xl bg-white dark:bg-slate-900 shadow-2xl flex items-center justify-center mb-6 ring-8 ring-white/10">
                   <span className="font-headline text-4xl font-bold text-primary">{selected.name[0]}</span>
                 </div>
 
-                <DialogHeader className="mb-8">
-                  <DialogTitle className="font-headline text-4xl font-bold mb-2">{selected.name}</DialogTitle>
-                  <DialogDescription className="text-lg leading-relaxed">
-                    {selected.overview}
+                <DialogHeader className="mb-12">
+                  <DialogTitle className="font-headline text-4xl font-bold mb-4">{selected.name}</DialogTitle>
+                  <DialogDescription className="text-lg leading-relaxed text-foreground">
+                    <span className="font-bold text-primary block mb-2">💖 Description</span>
+                    {selected.description}
                   </DialogDescription>
                 </DialogHeader>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <section>
-                    <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground mb-4">Fashion DNA</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {selected.fashion.map(item => (
-                        <Badge key={item} variant="secondary" className="glass py-1 px-3 border-none">{item}</Badge>
-                      ))}
-                    </div>
-                  </section>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+                  <Section title="🎨 Color Palette" isColors list={selected.colorPalette} />
+                  <Section title="👗 Outfit Ideas" list={selected.fashion} />
+                  <Section title="💄 Makeup" list={selected.makeup} />
+                  <Section title="👜 Accessories" list={selected.accessories} />
+                  <Section title="🎵 Playlist Vibe" list={selected.music} />
+                  <Section title="📚 Books" list={selected.books} />
+                  <Section title="🎬 Movies" list={selected.moviesTv} />
+                  <Section title="🏡 Room Inspiration" list={selected.roomDecor} />
+                  <Section title="🛍️ Shopping Suggestions" list={selected.shoppingSuggestions} className="md:col-span-2" />
                   
-                  <section>
-                    <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground mb-4">Core Hobbies</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {selected.hobbies.map(item => (
-                        <Badge key={item} variant="outline" className="border-primary/20 py-1 px-3">{item}</Badge>
-                      ))}
-                    </div>
-                  </section>
-
-                  <section className="md:col-span-2">
-                    <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground mb-4">Color Palette</h4>
-                    <div className="flex flex-wrap gap-4">
-                      {selected.colorPalette.map(color => (
-                        <div key={color} className="flex flex-col items-center gap-2">
-                          <div className="w-10 h-10 rounded-full shadow-inner border border-white/20" style={{ backgroundColor: color }} />
-                          <span className="text-[10px] font-mono opacity-50 uppercase">{color}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </section>
-
-                  <section className="md:col-span-2 p-6 rounded-3xl bg-primary/5 border border-primary/10">
-                    <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground mb-4">Inspirational Quote</h4>
-                    <p className="italic text-xl font-headline text-primary-foreground/80 leading-relaxed">
-                      {selected.quote}
-                    </p>
-                  </section>
+                  <div className="md:col-span-2 mt-4 p-8 rounded-[2rem] bg-primary/5 border border-primary/10 italic text-xl font-headline text-center text-primary/80">
+                    "{selected.quote}"
+                  </div>
                 </div>
               </div>
             </div>
@@ -178,5 +153,31 @@ export default function AtlasPage() {
         </DialogContent>
       </Dialog>
     </main>
+  );
+}
+
+function Section({ title, list, className, isColors }: { title: string, list: string[], className?: string, isColors?: boolean }) {
+  return (
+    <div className={cn("space-y-4", className)}>
+      <h4 className="text-sm font-black uppercase tracking-[0.2em] text-muted-foreground flex items-center gap-2">
+        {title}
+      </h4>
+      {isColors ? (
+        <div className="flex flex-wrap gap-4">
+          {list.map(color => (
+            <div key={color} className="flex flex-col items-center gap-2">
+              <div className="w-10 h-10 rounded-full shadow-inner border border-white/20" style={{ backgroundColor: color }} />
+              <span className="text-[10px] font-mono opacity-50 uppercase">{color}</span>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="flex flex-wrap gap-2">
+          {list.map(item => (
+            <Badge key={item} variant="secondary" className="glass py-1.5 px-4 border-none text-xs rounded-xl">{item}</Badge>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
