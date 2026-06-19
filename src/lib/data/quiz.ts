@@ -1,5 +1,6 @@
 
 import { QuizQuestion, AestheticCategory } from '../types';
+import placeholderData from '../../app/lib/placeholder-images.json';
 
 const CATEGORIES: AestheticCategory[] = [
   'Coquette', 'Soft Girl', 'Balletcore', 'Fairycore', 'Princesscore', 'Angelcore', 
@@ -13,9 +14,11 @@ const CATEGORIES: AestheticCategory[] = [
   'Cybercore', 'Twee', 'Mob Wife', 'Gorpcore', 'Steampunk'
 ];
 
-/**
- * Core curated questions with strict Pinterest-style aesthetic alignment.
- */
+const getPlaceholder = (id: string) => {
+  const p = placeholderData.placeholderImages.find(img => img.id === id);
+  return p ? { imageUrl: p.imageUrl, imageHint: p.imageHint } : { imageUrl: "https://picsum.photos/seed/default/600/600", imageHint: "aesthetic placeholder" };
+};
+
 const BASE_QUESTIONS: QuizQuestion[] = [
   {
     id: 1,
@@ -25,7 +28,7 @@ const BASE_QUESTIONS: QuizQuestion[] = [
       { text: "Reading beside a window while it rains", weights: { 'Dark Academia': 8, 'Cottagecore': 6, 'Gothic': 5, 'Witchcore': 4, 'Steampunk': 5 } },
       { text: "Walking through a flower garden", weights: { 'Bloomcore': 10, 'Fairycore': 8, 'Princesscore': 7, 'Naturecore': 6, 'Twee': 7 } },
       { text: "Getting ready while your favorite playlist is playing", weights: { 'Baddie': 8, 'Y2K': 10, 'E-Girl': 7, 'McBling': 9, 'Cybercore': 8 } },
-      { text: "Exploring a quiet old town before anyone wakes up", weights: { 'Vintage': 9, 'Old Money': 8, 'Light Academia': 10, 'Victorian': 4 } }
+      { text: "Exploring a quiet old town before anyone else wakes up", weights: { 'Vintage': 9, 'Old Money': 8, 'Light Academia': 10, 'Victorian': 4 } }
     ]
   },
   {
@@ -44,10 +47,10 @@ const BASE_QUESTIONS: QuizQuestion[] = [
     text: "Choose your dream bedroom.",
     type: 'image',
     options: [
-      { text: "Pastel with bows and lace", imageUrl: "https://picsum.photos/seed/coquette_bed/600/800", imageHint: "coquette bedroom", weights: { 'Coquette': 10, 'Soft Girl': 9, 'Princesscore': 8, 'Dollcore': 7 } },
-      { text: "Cozy wooden cottage", imageUrl: "https://picsum.photos/seed/cottage_bed/600/800", imageHint: "cottagecore bedroom", weights: { 'Cottagecore': 10, 'Naturecore': 9, 'Grandmacore': 8, 'Gorpcore': 7 } },
-      { text: "Luxurious modern beige", imageUrl: "https://picsum.photos/seed/minimal_bed/600/800", imageHint: "minimalist luxury", weights: { 'Old Money': 10, 'Clean Girl': 9, 'Mob Wife': 7 } },
-      { text: "Dark library with books", imageUrl: "https://picsum.photos/seed/academia_bed/600/800", imageHint: "dark academia", weights: { 'Dark Academia': 10, 'Gothic': 9, 'Victorian': 8, 'Steampunk': 7 } }
+      { text: "Pastel with bows and lace", ...getPlaceholder('coquette-bed'), weights: { 'Coquette': 10, 'Soft Girl': 9, 'Princesscore': 8, 'Dollcore': 7 } },
+      { text: "Cozy wooden cottage", ...getPlaceholder('cottage-bed'), weights: { 'Cottagecore': 10, 'Naturecore': 9, 'Grandmacore': 8, 'Gorpcore': 7 } },
+      { text: "Luxurious modern beige", ...getPlaceholder('luxury-bed'), weights: { 'Old Money': 10, 'Clean Girl': 9, 'Mob Wife': 7 } },
+      { text: "Dark library with books", ...getPlaceholder('academia-bed'), weights: { 'Dark Academia': 10, 'Gothic': 9, 'Victorian': 8, 'Steampunk': 7 } }
     ]
   },
   {
@@ -55,10 +58,10 @@ const BASE_QUESTIONS: QuizQuestion[] = [
     text: "Choose your favorite bouquet.",
     type: 'image',
     options: [
-      { text: "Pink roses", imageUrl: "https://picsum.photos/seed/roses_vibe/600/600", imageHint: "pink roses", weights: { 'Coquette': 10, 'Princesscore': 9, 'Lovecore': 8, 'Soft Girl': 7 } },
-      { text: "Colorful wildflowers", imageUrl: "https://picsum.photos/seed/wildflowers_vibe/600/600", imageHint: "wildflowers field", weights: { 'Bloomcore': 10, 'Fairycore': 9 } },
-      { text: "Lavender bouquet", imageUrl: "https://picsum.photos/seed/lavender_vibe/600/600", imageHint: "lavender aesthetic", weights: { 'Cottagecore': 10, 'Light Academia': 9, 'Vanilla Girl': 8, 'Twee': 7 } },
-      { text: "White lilies", imageUrl: "https://picsum.photos/seed/lilies_vibe/600/600", imageHint: "white lilies", weights: { 'Angelcore': 10, 'Old Money': 9, 'Victorian': 7 } }
+      { text: "Pink roses", ...getPlaceholder('pink-roses'), weights: { 'Coquette': 10, 'Princesscore': 9, 'Lovecore': 8, 'Soft Girl': 7 } },
+      { text: "Colorful wildflowers", ...getPlaceholder('wildflowers'), weights: { 'Bloomcore': 10, 'Fairycore': 9 } },
+      { text: "Lavender bouquet", ...getPlaceholder('lavender'), weights: { 'Cottagecore': 10, 'Light Academia': 9, 'Vanilla Girl': 8, 'Twee': 7 } },
+      { text: "White lilies", ...getPlaceholder('white-lilies'), weights: { 'Angelcore': 10, 'Old Money': 9, 'Victorian': 7 } }
     ]
   },
   {
@@ -66,10 +69,10 @@ const BASE_QUESTIONS: QuizQuestion[] = [
     text: "Choose your favorite café.",
     type: 'image',
     options: [
-      { text: "Cute pastel dessert café", imageUrl: "https://picsum.photos/seed/pastel_cafe/600/600", imageHint: "pastel cafe", weights: { 'Soft Girl': 10, 'Coquette': 9, 'Lovecore': 8 } },
-      { text: "Rustic countryside café", imageUrl: "https://picsum.photos/seed/cottage_cafe/600/600", imageHint: "cottage cafe", weights: { 'Cottagecore': 10, 'Grandmacore': 9, 'Naturecore': 8 } },
-      { text: "Elegant luxury café", imageUrl: "https://picsum.photos/seed/luxury_cafe/600/600", imageHint: "minimalist cafe", weights: { 'Old Money': 10, 'Clean Girl': 9, 'Mob Wife': 8 } },
-      { text: "Cozy bookstore café", imageUrl: "https://picsum.photos/seed/library_cafe/600/600", imageHint: "bookstore cafe", weights: { 'Dark Academia': 10, 'Light Academia': 9, 'Victorian': 8 } }
+      { text: "Cute pastel dessert café", ...getPlaceholder('pastel-cafe'), weights: { 'Soft Girl': 10, 'Coquette': 9, 'Lovecore': 8 } },
+      { text: "Rustic countryside café", ...getPlaceholder('rustic-cafe'), weights: { 'Cottagecore': 10, 'Grandmacore': 9, 'Naturecore': 8 } },
+      { text: "Elegant luxury café", ...getPlaceholder('elegant-cafe'), weights: { 'Old Money': 10, 'Clean Girl': 9, 'Mob Wife': 8 } },
+      { text: "Cozy bookstore café", ...getPlaceholder('bookstore-cafe'), weights: { 'Dark Academia': 10, 'Light Academia': 9, 'Victorian': 8 } }
     ]
   },
   {
@@ -77,10 +80,10 @@ const BASE_QUESTIONS: QuizQuestion[] = [
     text: "Choose the outfit you'd wear.",
     type: 'image',
     options: [
-      { text: "Ribbon cardigan and pleated skirt", imageUrl: "https://picsum.photos/seed/coquette_outfit/600/800", imageHint: "coquette outfit", weights: { 'Coquette': 10, 'Balletcore': 9, 'Soft Girl': 8, 'Dollcore': 7 } },
-      { text: "Oversized sweater and long skirt", imageUrl: "https://picsum.photos/seed/cottage_outfit/600/800", imageHint: "cottagecore fashion", weights: { 'Cottagecore': 10, 'Naturecore': 9, 'Grandmacore': 8, 'Twee': 7 } },
-      { text: "Black layered gothic outfit", imageUrl: "https://picsum.photos/seed/gothic_outfit/600/800", imageHint: "gothic fashion", weights: { 'Gothic': 10, 'Romantic Goth': 9, 'Vampirecore': 8, 'Steampunk': 7 } },
-      { text: "Elegant beige blazer and trousers", imageUrl: "https://picsum.photos/seed/oldmoney_outfit/600/800", imageHint: "old money", weights: { 'Old Money': 10, 'Clean Girl': 9, 'Mob Wife': 7 } }
+      { text: "Ribbon cardigan and pleated skirt", ...getPlaceholder('coquette-outfit'), weights: { 'Coquette': 10, 'Balletcore': 9, 'Soft Girl': 8, 'Dollcore': 7 } },
+      { text: "Oversized sweater and long skirt", ...getPlaceholder('cottage-outfit'), weights: { 'Cottagecore': 10, 'Naturecore': 9, 'Grandmacore': 8, 'Twee': 7 } },
+      { text: "Black layered gothic outfit", ...getPlaceholder('gothic-outfit'), weights: { 'Gothic': 10, 'Romantic Goth': 9, 'Vampirecore': 8, 'Steampunk': 7 } },
+      { text: "Elegant beige blazer and trousers", ...getPlaceholder('oldmoney-outfit'), weights: { 'Old Money': 10, 'Clean Girl': 9, 'Mob Wife': 7 } }
     ]
   },
   {
@@ -88,10 +91,10 @@ const BASE_QUESTIONS: QuizQuestion[] = [
     text: "Choose the landscape that you'd love to visit.",
     type: 'image',
     options: [
-      { text: "Park filled with cherry blossoms", imageUrl: "https://picsum.photos/seed/cherry_blossom/1200/800", imageHint: "cherry blossoms", weights: { 'Soft Girl': 10, 'Bloomcore': 9, 'Fairycore': 8 } },
-      { text: "Peaceful forest trail", imageUrl: "https://picsum.photos/seed/forest_trail/1200/800", imageHint: "mystical forest", weights: { 'Cottagecore': 10, 'Naturecore': 9, 'Forestcore': 8, 'Gorpcore': 7 } },
-      { text: "Moonlit lake beneath stars", imageUrl: "https://picsum.photos/seed/starry_lake/1200/800", imageHint: "starry night", weights: { 'Celestialcore': 10, 'Mooncore': 9, 'Stargazercore': 8, 'Dreamcore': 7 } },
-      { text: "Crystal-clear ocean beach", imageUrl: "https://picsum.photos/seed/clear_beach/1200/800", imageHint: "crystal beach", weights: { 'Oceancore': 10, 'Mermaidcore': 9, 'Clean Girl': 7 } }
+      { text: "Park filled with cherry blossoms", ...getPlaceholder('cherry-blossom'), weights: { 'Soft Girl': 10, 'Bloomcore': 9, 'Fairycore': 8 } },
+      { text: "Peaceful forest trail", ...getPlaceholder('forest-trail'), weights: { 'Cottagecore': 10, 'Naturecore': 9, 'Forestcore': 8, 'Gorpcore': 7 } },
+      { text: "Moonlit lake beneath stars", ...getPlaceholder('starry-lake'), weights: { 'Celestialcore': 10, 'Mooncore': 9, 'Stargazercore': 8, 'Dreamcore': 7 } },
+      { text: "Crystal-clear ocean beach", ...getPlaceholder('ocean-beach'), weights: { 'Oceancore': 10, 'Mermaidcore': 9, 'Clean Girl': 7 } }
     ]
   },
   {
@@ -99,10 +102,10 @@ const BASE_QUESTIONS: QuizQuestion[] = [
     text: "Choose your favorite shoes.",
     type: 'image',
     options: [
-      { text: "Ballet flats with ribbons", imageUrl: "https://picsum.photos/seed/ballet_flats/600/600", imageHint: "ballet flats", weights: { 'Balletcore': 10, 'Coquette': 9, 'Soft Girl': 8 } },
-      { text: "Brown hiking boots", imageUrl: "https://picsum.photos/seed/hiking_boots/600/600", imageHint: "hiking boots", weights: { 'Gorpcore': 10, 'Naturecore': 9, 'Cottagecore': 8 } },
-      { text: "Chunky black platform boots", imageUrl: "https://picsum.photos/seed/platform_boots/600/600", imageHint: "platform boots", weights: { 'Grunge': 10, 'Gothic': 9, 'E-Girl': 8, 'Emo': 7 } },
-      { text: "Classic leather loafers", imageUrl: "https://picsum.photos/seed/leather_loafers/600/600", imageHint: "leather loafers", weights: { 'Old Money': 10, 'Dark Academia': 9, 'Light Academia': 8, 'Victorian': 7 } }
+      { text: "Ballet flats with ribbons", ...getPlaceholder('ballet-flats'), weights: { 'Balletcore': 10, 'Coquette': 9, 'Soft Girl': 8 } },
+      { text: "Brown hiking boots", ...getPlaceholder('hiking-boots'), weights: { 'Gorpcore': 10, 'Naturecore': 9, 'Cottagecore': 8 } },
+      { text: "Chunky black platform boots", ...getPlaceholder('platform-boots'), weights: { 'Grunge': 10, 'Gothic': 9, 'E-Girl': 8, 'Emo': 7 } },
+      { text: "Classic leather loafers", ...getPlaceholder('leather-loafers'), weights: { 'Old Money': 10, 'Dark Academia': 9, 'Light Academia': 8, 'Victorian': 7 } }
     ]
   },
   {
@@ -110,10 +113,10 @@ const BASE_QUESTIONS: QuizQuestion[] = [
     text: "Choose your dream reading corner.",
     type: 'image',
     options: [
-      { text: "Window seat with lace curtains", imageUrl: "https://picsum.photos/seed/window_seat/600/800", imageHint: "window seat", weights: { 'Coquette': 10, 'Soft Girl': 9, 'Twee': 8 } },
-      { text: "Wooden cabin with plants", imageUrl: "https://picsum.photos/seed/cabin_reading/600/800", imageHint: "cabin interior", weights: { 'Cottagecore': 10, 'Naturecore': 9, 'Gorpcore': 8 } },
-      { text: "Grand vintage library", imageUrl: "https://picsum.photos/seed/grand_library/600/800", imageHint: "vintage library", weights: { 'Dark Academia': 10, 'Victorian': 9, 'Royalcore': 8 } },
-      { text: "Modern luxury lounge", imageUrl: "https://picsum.photos/seed/luxury_lounge/600/800", imageHint: "minimalist luxury", weights: { 'Old Money': 10, 'Clean Girl': 9, 'Mob Wife': 8 } }
+      { text: "Window seat with lace curtains", ...getPlaceholder('lace-window'), weights: { 'Coquette': 10, 'Soft Girl': 9, 'Twee': 8 } },
+      { text: "Wooden cabin with plants", ...getPlaceholder('wooden-cabin'), weights: { 'Cottagecore': 10, 'Naturecore': 9, 'Gorpcore': 8 } },
+      { text: "Grand vintage library", ...getPlaceholder('grand-library'), weights: { 'Dark Academia': 10, 'Victorian': 9, 'Royalcore': 8 } },
+      { text: "Modern luxury lounge", ...getPlaceholder('luxury-lounge'), weights: { 'Old Money': 10, 'Clean Girl': 9, 'Mob Wife': 8 } }
     ]
   },
   {
@@ -121,10 +124,10 @@ const BASE_QUESTIONS: QuizQuestion[] = [
     text: "Choose your favorite hairstyle.",
     type: 'image',
     options: [
-      { text: "Soft curls with ribbons", imageUrl: "https://picsum.photos/seed/curl_ribbons/600/600", imageHint: "ribbon hairstyle", weights: { 'Coquette': 10, 'Balletcore': 9, 'Soft Girl': 8 } },
-      { text: "Loose natural waves", imageUrl: "https://picsum.photos/seed/natural_waves/600/600", imageHint: "natural waves", weights: { 'Cottagecore': 10, 'Naturecore': 9, 'Fairycore': 8 } },
-      { text: "Straight black hair with bangs", imageUrl: "https://picsum.photos/seed/black_hair_bangs/600/600", imageHint: "grunge hair", weights: { 'Grunge': 10, 'Gothic': 9, 'E-Girl': 8, 'Emo': 7 } },
-      { text: "Elegant sleek bun", imageUrl: "https://picsum.photos/seed/sleek_bun/600/600", imageHint: "sleek bun", weights: { 'Clean Girl': 10, 'Old Money': 9, 'Mob Wife': 8 } }
+      { text: "Soft curls with ribbons", ...getPlaceholder('curls-ribbons'), weights: { 'Coquette': 10, 'Balletcore': 9, 'Soft Girl': 8 } },
+      { text: "Loose natural waves", ...getPlaceholder('natural-waves'), weights: { 'Cottagecore': 10, 'Naturecore': 9, 'Fairycore': 8 } },
+      { text: "Straight black hair with bangs", ...getPlaceholder('black-bangs'), weights: { 'Grunge': 10, 'Gothic': 9, 'E-Girl': 8, 'Emo': 7 } },
+      { text: "Elegant sleek bun", ...getPlaceholder('sleek-bun'), weights: { 'Clean Girl': 10, 'Old Money': 9, 'Mob Wife': 8 } }
     ]
   },
   {
@@ -132,10 +135,32 @@ const BASE_QUESTIONS: QuizQuestion[] = [
     text: "Choose your favorite necklace.",
     type: 'image',
     options: [
-      { text: "Pearl ribbon necklace", imageUrl: "https://picsum.photos/seed/pearl_ribbon/600/600", imageHint: "pearl necklace", weights: { 'Coquette': 10, 'Balletcore': 9, 'Old Money': 8 } },
-      { text: "Pressed flower pendant", imageUrl: "https://picsum.photos/seed/pressed_flower/600/600", imageHint: "flower necklace", weights: { 'Cottagecore': 10, 'Fairycore': 9, 'Bloomcore': 8 } },
-      { text: "Crescent moon pendant", imageUrl: "https://picsum.photos/seed/moon_pendant/600/600", imageHint: "moon necklace", weights: { 'Mooncore': 10, 'Celestialcore': 9, 'Witchcore': 8 } },
-      { text: "Gold minimalist necklace", imageUrl: "https://picsum.photos/seed/gold_minimal/600/600", imageHint: "gold necklace", weights: { 'Clean Girl': 10, 'Mob Wife': 9, 'Old Money': 8 } }
+      { text: "Pearl ribbon necklace", ...getPlaceholder('pearl-necklace'), weights: { 'Coquette': 10, 'Balletcore': 9, 'Old Money': 8 } },
+      { text: "Pressed flower pendant", ...getPlaceholder('flower-pendant'), weights: { 'Cottagecore': 10, 'Fairycore': 9, 'Bloomcore': 8 } },
+      { text: "Crescent moon pendant", ...getPlaceholder('moon-pendant'), weights: { 'Mooncore': 10, 'Celestialcore': 9, 'Witchcore': 8 } },
+      { text: "Gold minimalist necklace", ...getPlaceholder('gold-minimal'), weights: { 'Clean Girl': 10, 'Mob Wife': 9, 'Old Money': 8 } }
+    ]
+  },
+  {
+    id: 27,
+    text: "Choose your dream desk setup.",
+    type: 'image',
+    options: [
+      { text: "Pastel stationery and flowers", ...getPlaceholder('pastel-desk'), weights: { 'Soft Girl': 10, 'Coquette': 9, 'Twee': 8 } },
+      { text: "Wooden desk with plants", ...getPlaceholder('wooden-desk'), weights: { 'Cottagecore': 10, 'Naturecore': 9, 'Gorpcore': 8 } },
+      { text: "Vintage books and candles", ...getPlaceholder('vintage-desk'), weights: { 'Dark Academia': 10, 'Victorian': 9, 'Steampunk': 8 } },
+      { text: "Minimal beige workspace", ...getPlaceholder('beige-workspace'), weights: { 'Old Money': 10, 'Clean Girl': 9, 'Mob Wife': 8 } }
+    ]
+  },
+  {
+    id: 29,
+    text: "Choose a pair of earrings.",
+    type: 'image',
+    options: [
+      { text: "Ribbon bows", ...getPlaceholder('ribbon-bows'), weights: { 'Coquette': 10, 'Soft Girl': 9, 'Balletcore': 8 } },
+      { text: "Daisy flowers", ...getPlaceholder('daisy-earrings'), weights: { 'Bloomcore': 10, 'Cottagecore': 9, 'Naturecore': 8 } },
+      { text: "Black crystal drops", ...getPlaceholder('crystal-earrings'), weights: { 'Gothic': 10, 'Dark Academia': 9, 'Vampirecore': 8 } },
+      { text: "Gold hoops", ...getPlaceholder('gold-hoops'), weights: { 'Clean Girl': 10, 'Old Money': 9, 'Mob Wife': 8 } }
     ]
   },
   {
@@ -143,60 +168,61 @@ const BASE_QUESTIONS: QuizQuestion[] = [
     text: "Choose your favorite companion.",
     type: 'image',
     options: [
-      { text: "White bunny", imageUrl: "https://picsum.photos/seed/white_bunny/600/600", imageHint: "white bunny", weights: { 'Soft Girl': 10, 'Coquette': 9, 'Dollcore': 8 } },
-      { text: "Wild fox", imageUrl: "https://picsum.photos/seed/wild_fox/600/600", imageHint: "fox nature", weights: { 'Naturecore': 10, 'Cottagecore': 9, 'Forestcore': 8 } },
-      { text: "Black raven", imageUrl: "https://picsum.photos/seed/black_raven/600/600", imageHint: "black raven", weights: { 'Gothic': 10, 'Dark Academia': 9, 'Witchcore': 8, 'Crowcore': 10 } },
-      { text: "Majestic dolphin", imageUrl: "https://picsum.photos/seed/dolphin_vibe/600/600", imageHint: "dolphin ocean", weights: { 'Oceancore': 10, 'Mermaidcore': 9, 'Clean Girl': 8 } }
+      { text: "White bunny", ...getPlaceholder('white-bunny'), weights: { 'Soft Girl': 10, 'Coquette': 9, 'Dollcore': 8 } },
+      { text: "Wild fox", ...getPlaceholder('fox-nature'), weights: { 'Naturecore': 10, 'Cottagecore': 9, 'Forestcore': 8 } },
+      { text: "Black raven", ...getPlaceholder('black-raven'), weights: { 'Gothic': 10, 'Dark Academia': 9, 'Witchcore': 8, 'Crowcore': 10 } },
+      { text: "Majestic dolphin", ...getPlaceholder('dolphin-ocean'), weights: { 'Oceancore': 10, 'Mermaidcore': 9, 'Clean Girl': 8 } }
+    ]
+  },
+  {
+    id: 33,
+    text: "Choose your favorite wallpaper.",
+    type: 'image',
+    options: [
+      { text: "Pink bows and lace", ...getPlaceholder('bow-wallpaper'), weights: { 'Coquette': 10, 'Soft Girl': 9, 'Dollcore': 8 } },
+      { text: "Forest leaves", ...getPlaceholder('leaf-wallpaper'), weights: { 'Naturecore': 10, 'Cottagecore': 9, 'Gorpcore': 8 } },
+      { text: "Moon and stars", ...getPlaceholder('star-wallpaper'), weights: { 'Mooncore': 10, 'Celestialcore': 9, 'Stargazercore': 8 } },
+      { text: "Marble and gold", ...getPlaceholder('marble-wallpaper'), weights: { 'Old Money': 10, 'Clean Girl': 9, 'Mob Wife': 8 } }
     ]
   }
 ];
 
-// Re-generate dynamic questions with better Pinterest-aligned seeds and keywords
-const DYNAMIC_QUESTIONS: QuizQuestion[] = Array.from({ length: 102 }, (_, i) => {
-  const id = i + 35;
-  const isImage = i % 3 === 0;
+const DYNAMIC_QUESTIONS: QuizQuestion[] = Array.from({ length: 100 }, (_, i) => {
+  const id = i + 40;
+  const isImage = i % 2 === 0;
+  const seedBase = `q_dyn_${id}`;
   
-  const visualThemes = [
-    { title: "Choose a cinematic escape.", hints: ["cinematic landscape", "mystical castle", "futuristic city", "desert sunset"] },
-    { title: "Select a texture that speaks to you.", hints: ["silk fabric", "velvet texture", "rustic wood", "cool marble"] },
-    { title: "Which digital archive calls to your soul?", hints: ["vaporwave grid", "vintage film", "glitch art", "minimalist design"] },
-    { title: "Pick a secret sanctuary.", hints: ["hidden garden", "abandoned library", "neon rooftop", "crystal cave"] }
-  ];
-
-  const textThemes = [
-    { title: "If you were a star in a film, what genre would it be?", options: ["Melancholic Indie", "Historical Drama", "Cyberpunk Thriller", "Whimsical Fantasy"] },
-    { title: "Which abstract concept feels the most like you?", options: ["Ethereal Silence", "Controlled Chaos", "Nostalgic Warmth", "Calculated Precision"] },
-    { title: "What is your preferred way to document life?", options: ["Film Photography", "Handwritten Journals", "Digital Vlogs", "Vintage Scrapbooks"] }
+  const themes = [
+    { title: "Select a texture that speaks to you.", hints: ["silk fabric aesthetic", "velvet texture aesthetic", "rough stone aesthetic", "sleek chrome aesthetic"] },
+    { title: "Choose a cinematic vibe.", hints: ["cinematic ethereal sunset", "moody rainy street", "futuristic neon city", "vintage film morning"] },
+    { title: "Which secret gate calls to you?", hints: ["mystical forest gate", "abandoned library door", "royal palace entrance", "modern minimal glass door"] }
   ];
 
   if (isImage) {
-    const theme = visualThemes[i % visualThemes.length];
+    const theme = themes[i % themes.length];
     return {
       id,
       text: theme.title,
       type: 'image',
       options: theme.hints.map((hint, j) => {
         const weights: Partial<Record<AestheticCategory, number>> = {};
-        const shuffled = [...CATEGORIES].sort(() => 0.5 - Math.random());
-        shuffled.slice(0, 5).forEach(cat => weights[cat] = Math.floor(Math.random() * 5) + 5);
+        [...CATEGORIES].sort(() => 0.5 - Math.random()).slice(0, 5).forEach(c => weights[c] = 5);
         return {
-          text: hint.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '),
-          imageUrl: `https://picsum.photos/seed/dyn_${id}_${j}/600/600`,
+          text: hint.split(' ').slice(0, 2).join(' '),
+          imageUrl: `https://picsum.photos/seed/${seedBase}_${j}/600/600`,
           imageHint: hint,
           weights
         };
       })
     };
   } else {
-    const theme = textThemes[i % textThemes.length];
     return {
       id,
-      text: theme.title,
+      text: `Which ${i % 3 === 0 ? 'element' : 'concept'} defines your soul?`,
       type: 'text',
-      options: theme.options.map((opt) => {
+      options: ["The Stillness of Night", "The Warmth of Morning", "The Chaos of a Storm", "The Clarity of Noon"].map(opt => {
         const weights: Partial<Record<AestheticCategory, number>> = {};
-        const shuffled = [...CATEGORIES].sort(() => 0.5 - Math.random());
-        shuffled.slice(0, 5).forEach(cat => weights[cat] = Math.floor(Math.random() * 5) + 5);
+        [...CATEGORIES].sort(() => 0.5 - Math.random()).slice(0, 5).forEach(c => weights[c] = 5);
         return { text: opt, weights };
       })
     };
