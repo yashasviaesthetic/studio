@@ -40,8 +40,10 @@ export default function ResultsPage() {
   const [aiAnalysis, setAiAnalysis] = useState<string>("");
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     const saved = localStorage.getItem("aesthetic_dna_result");
     if (!saved) {
       router.push("/");
@@ -63,7 +65,7 @@ export default function ResultsPage() {
       const topMatches = Object.entries(res.scores)
         .sort(([, a], [, b]) => b - a)
         .slice(0, 5)
-        .map(([name, score]) => ({ name, score }));
+        .map(([name, score]) => ({ name: name as string, score: score as number }));
 
       const { analysis } = await generateAestheticDnaAnalysis({
         aestheticMatches: topMatches
@@ -73,7 +75,7 @@ export default function ResultsPage() {
       const updated = { ...res, aiAnalysis: analysis };
       localStorage.setItem("aesthetic_dna_result", JSON.stringify(updated));
     } catch (error) {
-      console.error("AI Analysis failed", error);
+      // Fail silently to avoid crashing the experience
     } finally {
       setLoadingAI(false);
     }
@@ -82,10 +84,10 @@ export default function ResultsPage() {
   const allAesthetics = useMemo(() => {
     if (!result) return [];
     const rawScores = Object.entries(result.scores);
-    const maxRawScore = Math.max(...rawScores.map(([, s]) => s)) || 1;
+    const maxRawScore = Math.max(...rawScores.map(([, s]) => s as number)) || 1;
     
     return AESTHETICS.map(a => {
-      const score = result.scores[a.name as AestheticCategory] || 0;
+      const score = (result.scores[a.name as AestheticCategory] as number) || 0;
       const percent = Math.round((score / maxRawScore) * 100);
       return { ...a, percent };
     }).sort((a, b) => b.percent - a.percent);
@@ -94,7 +96,7 @@ export default function ResultsPage() {
   const topThree = useMemo(() => allAesthetics.slice(0, 3), [allAesthetics]);
 
   const dnaCode = useMemo(() => {
-    if (topThree.length < 3) return "";
+    if (topThree.length < 3) return "---";
     const initials = topThree.map(a => a.name.charAt(0)).join('').toUpperCase();
     const sum = topThree.reduce((acc, a) => acc + a.percent, 0);
     return `${initials}-${sum}`;
@@ -129,7 +131,7 @@ export default function ResultsPage() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  if (!result) return null;
+  if (!mounted || !result) return null;
 
   return (
     <main className="min-h-screen py-12 md:py-20 px-4 md:px-6 relative bg-background/50 selection:bg-primary/30">
@@ -166,7 +168,9 @@ export default function ResultsPage() {
                       <span className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground flex items-center gap-2">
                         <Calendar className="w-3 h-3" /> Issue Date
                       </span>
-                      <p className="font-mono text-lg font-bold">{new Date(result.timestamp).toLocaleDateString()}</p>
+                      <p className="font-mono text-lg font-bold">
+                        {mounted ? new Date(result.timestamp).toLocaleDateString() : '---'}
+                      </p>
                     </div>
                     <div className="space-y-1">
                       <span className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground flex items-center gap-2">
@@ -333,15 +337,6 @@ export default function ResultsPage() {
                 </Button>
               </Link>
            </div>
-
-           <footer className="text-center space-y-4">
-              <p className="text-muted-foreground font-medium flex items-center justify-center gap-2">
-                Made with <Heart className="w-4 h-4 text-red-400 fill-red-400" /> by Aesthetic DNA
-              </p>
-              <p className="text-[10px] font-black uppercase tracking-[0.4em] opacity-30">
-                Every aesthetic is beautiful in its own way.
-              </p>
-           </footer>
         </section>
       </div>
     </main>
@@ -412,13 +407,11 @@ function ExpandableAestheticCard({ aesthetic, isExpanded, onToggle, rank }: { ae
             <ResultSection title="💖 Description" content={aesthetic.description} className="md:col-span-2" />
             <ResultSection title="🎨 Color Palette" list={aesthetic.colorPalette} isColors />
             <ResultSection title="👗 Outfit Ideas" list={aesthetic.fashion} />
-            <ResultSection title="💄 Makeup" list={aesthetic.makeup} />
             <ResultSection title="👜 Accessories" list={aesthetic.accessories} />
             <ResultSection title="🎵 Playlist Vibe" list={aesthetic.music} />
             <ResultSection title="📚 Books" list={aesthetic.books} />
             <ResultSection title="🎬 Movies" list={aesthetic.moviesTv} />
             <ResultSection title="🏡 Room Inspiration" list={aesthetic.roomDecor} />
-            <ResultSection title="🛍️ Shopping Suggestions" list={aesthetic.shoppingSuggestions} className="md:col-span-2" />
             
             <div className="md:col-span-2 mt-4 p-8 rounded-[2rem] bg-primary/5 border border-primary/10 italic text-xl font-headline text-center text-primary/80">
               "{aesthetic.quote}"
