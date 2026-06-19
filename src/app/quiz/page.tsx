@@ -7,13 +7,16 @@ import { QUIZ_QUESTIONS } from "@/lib/data/quiz";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { Sparkles } from "@/components/Sparkles";
-import { ArrowLeft, Check, Sparkle } from "lucide-react";
+import { ArrowLeft, Check, Sparkle, User, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { QuizQuestion } from "@/lib/types";
+import { Input } from "@/components/ui/input";
 
 export default function QuizPage() {
   const router = useRouter();
+  const [userName, setUserName] = useState("");
+  const [isEnteringName, setIsEnteringName] = useState(true);
   const [sessionQuestions, setSessionQuestions] = useState<QuizQuestion[]>([]);
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
@@ -25,13 +28,12 @@ export default function QuizPage() {
     setSessionQuestions(shuffled.slice(0, 30));
   }, []);
 
-  if (sessionQuestions.length === 0) {
-    return (
-      <div className="min-h-screen flex items-center justify-center glass">
-        <Sparkle className="w-10 h-10 animate-spin text-primary" />
-      </div>
-    );
-  }
+  const handleStartQuiz = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (userName.trim().length >= 2) {
+      setIsEnteringName(false);
+    }
+  };
 
   const currentQuestion = sessionQuestions[currentStep];
   const totalSteps = sessionQuestions.length;
@@ -66,12 +68,53 @@ export default function QuizPage() {
     });
 
     const result = {
+      userName,
       scores: finalScores,
       timestamp: Date.now()
     };
     localStorage.setItem("aesthetic_dna_result", JSON.stringify(result));
     router.push("/results");
   };
+
+  if (sessionQuestions.length === 0) {
+    return (
+      <div className="min-h-screen flex items-center justify-center glass">
+        <Sparkle className="w-10 h-10 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (isEnteringName) {
+    return (
+      <main className="min-h-screen py-20 px-4 md:px-6 relative flex flex-col items-center justify-center bg-background/50">
+        <Sparkles />
+        <div className="max-w-md w-full z-10 p-12 rounded-[3rem] glass border-white/30 text-center animate-in fade-in zoom-in duration-700">
+          <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-primary to-secondary flex items-center justify-center mx-auto mb-8 shadow-xl">
+            <User className="text-white w-10 h-10" />
+          </div>
+          <h1 className="font-headline text-4xl font-bold mb-4 tracking-tight">Welcome</h1>
+          <p className="text-muted-foreground mb-8">Before we begin the analysis, what should we call you?</p>
+          
+          <form onSubmit={handleStartQuiz} className="space-y-6">
+            <Input 
+              value={userName}
+              onChange={(e) => setUserName(e.target.value)}
+              placeholder="Enter your name..."
+              className="h-16 rounded-2xl glass text-center text-xl border-primary/20 focus:ring-primary"
+              autoFocus
+            />
+            <Button 
+              type="submit" 
+              disabled={userName.trim().length < 2}
+              className="w-full h-16 rounded-2xl text-lg font-bold bg-gradient-to-r from-primary to-secondary text-white shadow-xl hover:scale-105 transition-all disabled:opacity-50 disabled:hover:scale-100"
+            >
+              Begin Journey <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+          </form>
+        </div>
+      </main>
+    );
+  }
 
   const isLastStep = currentStep === totalSteps - 1;
   const isQuestionAnswered = answers[currentQuestion.id] !== undefined;
@@ -100,6 +143,11 @@ export default function QuizPage() {
                   Sequence {currentStep + 1} of {totalSteps}
                 </span>
               </div>
+              {userName && (
+                <div className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest mt-2">
+                  Analyzing for {userName}
+                </div>
+              )}
             </div>
 
             <div className="w-24" />
@@ -206,7 +254,7 @@ export default function QuizPage() {
                 onClick={calculateFinalScores}
                 className="h-20 md:h-24 px-12 md:px-20 rounded-full text-2xl md:text-3xl shadow-[0_20px_60px_-15px_rgba(var(--primary),0.5)] hover:scale-105 active:scale-95 transition-all bg-gradient-to-r from-primary via-secondary to-accent border-none text-white font-black"
               >
-                Reveal My Aesthetic DNA
+                Reveal {userName ? `${userName}'s` : 'My'} Aesthetic DNA
               </Button>
             </div>
           )}

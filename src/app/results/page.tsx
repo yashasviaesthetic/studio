@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Sparkles } from "@/components/Sparkles";
 import { GlassContainer } from "@/components/GlassContainer";
 import { Button } from "@/components/ui/button";
-import { Trophy, Share2, RefreshCcw, Sparkle, Star, Crown, ChevronDown, ChevronUp } from "lucide-react";
+import { Trophy, Share2, RefreshCcw, Sparkle, Star, Crown, ChevronDown, ChevronUp, User } from "lucide-react";
 import { QuizResult, AestheticDetail } from "@/lib/types";
 import { generateAestheticDnaAnalysis } from "@/ai/flows/generate-aesthetic-dna-analysis";
 import { AESTHETICS } from "@/lib/data/aesthetics";
@@ -90,13 +90,13 @@ export default function ResultsPage() {
       <div className="max-w-6xl mx-auto z-10 relative">
         <header className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-primary/20 text-primary-foreground text-sm font-bold mb-6 border border-primary/20 backdrop-blur-sm">
-            <Crown className="w-4 h-4" /> Comprehensive Analysis Complete
+            <User className="w-4 h-4" /> {result.userName}'s Aesthetic Passport
           </div>
           <h1 className="font-headline text-6xl md:text-8xl font-bold mb-6 tracking-tight text-gradient text-center">
-            Your Aesthetic DNA
+            {result.userName.endsWith('s') ? `${result.userName}'` : `${result.userName}'s`} DNA
           </h1>
           <p className="text-muted-foreground text-xl max-w-2xl mx-auto text-center">
-            A precise synthesis across 50 cultural archetypes, normalized for your unique profile.
+            A precise cultural signature mapped across 50 distinct archetypes.
           </p>
         </header>
 
@@ -125,7 +125,7 @@ export default function ResultsPage() {
               </div>
               <div>
                 <h2 className="font-headline text-4xl font-bold">AI Stylist Synthesis</h2>
-                <p className="text-muted-foreground">Synthesizing your top matches into a cohesive DNA profile</p>
+                <p className="text-muted-foreground">Personalized style narrative for {result.userName}</p>
               </div>
             </div>
             

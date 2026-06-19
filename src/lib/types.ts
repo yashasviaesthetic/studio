@@ -52,6 +52,7 @@ export interface QuizQuestion {
 }
 
 export interface QuizResult {
+  userName: string;
   scores: Record<AestheticCategory, number>;
   timestamp: number;
   aiAnalysis?: string;

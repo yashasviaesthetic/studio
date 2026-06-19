@@ -62,23 +62,22 @@ export default function AtlasPage() {
             <GlassContainer 
               key={aesthetic.id} 
               delay={index * 50}
-              className="group cursor-pointer hover:bg-white/40 active:scale-95 transition-all"
+              className="group cursor-pointer hover:bg-white/40 active:scale-95 transition-all p-0 overflow-hidden"
             >
-              <div 
-                className="flex flex-col h-full"
+              <button 
+                className="w-full h-full p-8 flex flex-col text-left"
                 onClick={() => setSelected(aesthetic)}
               >
-                <div className="flex justify-between items-start mb-6">
+                <div className="flex justify-between items-start mb-6 w-full">
                   <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
                     <Sparkle className="w-6 h-6" />
                   </div>
-                  <Button 
+                  <Badge 
                     variant="secondary" 
-                    size="sm"
-                    className="rounded-full bg-primary/20 text-primary hover:bg-primary/30 border-none transition-all"
+                    className="rounded-full bg-primary/20 text-primary border-none transition-all px-4 py-1"
                   >
                     Discover
-                  </Button>
+                  </Badge>
                 </div>
                 
                 <h3 className="font-headline text-3xl font-bold mb-3">{aesthetic.name}</h3>
@@ -86,10 +85,10 @@ export default function AtlasPage() {
                   {aesthetic.description}
                 </p>
                 
-                <div className="mt-auto pt-6 border-t border-white/10 flex items-center text-sm font-bold text-primary uppercase tracking-widest">
+                <div className="mt-auto pt-6 border-t border-white/10 flex items-center text-sm font-bold text-primary uppercase tracking-widest w-full">
                   View Detail <ExternalLink className="ml-2 h-4 w-4" />
                 </div>
-              </div>
+              </button>
             </GlassContainer>
           ))}
         </div>
