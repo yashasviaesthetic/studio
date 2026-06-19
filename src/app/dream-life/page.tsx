@@ -18,8 +18,12 @@ import {
   Cake, 
   GlassWater, 
   BookOpen, 
-  Briefcase 
+  Briefcase,
+  ArrowRight,
+  Sparkle
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export default function DreamLifePage() {
@@ -28,12 +32,10 @@ export default function DreamLifePage() {
 
   useEffect(() => {
     const saved = localStorage.getItem("aesthetic_dna_result");
-    if (!saved) {
-      router.push("/quiz");
-      return;
+    if (saved) {
+      setResult(JSON.parse(saved));
     }
-    setResult(JSON.parse(saved));
-  }, [router]);
+  }, []);
 
   const top = useMemo(() => {
     if (!result) return null;
@@ -41,20 +43,38 @@ export default function DreamLifePage() {
     return AESTHETICS.find(a => a.name === sorted[0][0]);
   }, [result]);
 
-  if (!result || !top) return null;
+  if (!result || !top) {
+    return (
+      <main className="min-h-screen py-20 px-6 relative flex flex-col items-center justify-center text-center">
+        <Sparkles />
+        <GlassContainer className="max-w-md p-12 space-y-6">
+          <div className="w-20 h-20 rounded-full bg-secondary/20 flex items-center justify-center mx-auto">
+            <Sparkle className="w-10 h-10 text-secondary" />
+          </div>
+          <h2 className="text-3xl font-bold font-headline">Manifest Your Life</h2>
+          <p className="text-muted-foreground">Discover your dream house, career, and more by completing your Aesthetic DNA analysis.</p>
+          <Link href="/quiz">
+            <Button className="rounded-full h-12 px-8 bg-gradient-to-r from-primary to-secondary text-white border-none">
+              Start Analysis <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </Link>
+        </GlassContainer>
+      </main>
+    );
+  }
 
   const lifeItems = [
-    { label: "Dream House", value: top.roomDecor[0], icon: Home },
-    { label: "Bedroom Style", value: top.roomDecor[1], icon: Bed },
+    { label: "Dream House", value: top.roomDecor[0] || "Aesthetic Haven", icon: Home },
+    { label: "Bedroom Style", value: top.roomDecor[1] || "Cozy Retreat", icon: Bed },
     { label: "Dream Country", value: top.dreamVacation, icon: MapPin },
     { label: "Dream Café", value: top.name + " Themed Bistro", icon: Coffee },
-    { label: "Dream Pet", value: top.id === "goblincore" ? "Toad" : (top.id === "naturecore" ? "Deer" : "Angora Cat"), icon: Cat },
-    { label: "Favorite Flower", value: top.flowers[0], icon: Flower },
-    { label: "Dream Vehicle", value: "Vintage " + top.name + " Cruiser", icon: Car },
-    { label: "Favorite Dessert", value: top.desserts[0], icon: Cake },
-    { label: "Favorite Drink", value: top.drinks[0], icon: GlassWater },
-    { label: "Dream Hobby", value: top.hobbies[0], icon: BookOpen },
-    { label: "Dream Career", value: top.name + " Designer", icon: Briefcase },
+    { label: "Dream Pet", value: top.name.toLowerCase().includes("core") ? "Exotic Companion" : "Elegant Purebred", icon: Cat },
+    { label: "Favorite Flower", value: top.flowers[0] || "Mystic Bloom", icon: Flower },
+    { label: "Dream Vehicle", value: "Custom " + top.name + " Cruiser", icon: Car },
+    { label: "Favorite Dessert", value: top.desserts[0] || "Artisan Treat", icon: Cake },
+    { label: "Favorite Drink", value: top.drinks[0] || "Signature Brew", icon: GlassWater },
+    { label: "Dream Hobby", value: top.hobbies[0] || "Creative Arts", icon: BookOpen },
+    { label: "Dream Career", value: top.name + " Creative Director", icon: Briefcase },
   ];
 
   return (

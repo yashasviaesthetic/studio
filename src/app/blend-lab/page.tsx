@@ -1,18 +1,22 @@
 
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState } from "react";
 import { AESTHETICS } from "@/lib/data/aesthetics";
 import { Sparkles } from "@/components/Sparkles";
 import { GlassContainer } from "@/components/GlassContainer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { FlaskConical, X, Sparkle, Plus } from "lucide-react";
+import { FlaskConical, Sparkle, Search } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 export default function BlendLabPage() {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [blended, setBlended] = useState<any>(null);
+  const [search, setSearch] = useState("");
+
+  const filtered = AESTHETICS.filter(a => a.name.toLowerCase().includes(search.toLowerCase()));
 
   const toggleSelect = (id: string) => {
     if (selectedIds.includes(id)) {
@@ -53,11 +57,25 @@ export default function BlendLabPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <div className="space-y-8">
             <div className="space-y-4">
-              <h3 className="text-sm font-black uppercase tracking-widest flex items-center gap-2">
-                Step 1: Choose Components <Badge variant="secondary" className="rounded-full">{selectedIds.length}/3</Badge>
-              </h3>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {AESTHETICS.map(a => (
+              <div className="flex justify-between items-end">
+                <h3 className="text-sm font-black uppercase tracking-widest flex items-center gap-2">
+                  Step 1: Choose Components
+                </h3>
+                <Badge variant="secondary" className="rounded-full">{selectedIds.length}/3</Badge>
+              </div>
+              
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <Input 
+                  placeholder="Search components..." 
+                  className="pl-10 glass"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 max-h-[400px] overflow-y-auto p-2 glass rounded-3xl">
+                {filtered.map(a => (
                   <button 
                     key={a.id}
                     onClick={() => toggleSelect(a.id)}
@@ -83,7 +101,7 @@ export default function BlendLabPage() {
 
           <div className="relative">
             {blended ? (
-              <GlassContainer className="p-10 space-y-8 animate-in zoom-in duration-500">
+              <GlassContainer className="p-10 space-y-8 animate-in zoom-in duration-500 sticky top-32">
                 <header className="text-center space-y-2">
                   <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Experimental Hybrid</span>
                   <h2 className="font-headline text-4xl font-bold">{blended.name}</h2>
@@ -112,7 +130,7 @@ export default function BlendLabPage() {
                 </div>
               </GlassContainer>
             ) : (
-              <div className="h-full flex flex-col items-center justify-center glass rounded-[3rem] p-12 text-center border-dashed border-2 border-white/20 opacity-50">
+              <div className="h-full min-h-[400px] flex flex-col items-center justify-center glass rounded-[3rem] p-12 text-center border-dashed border-2 border-white/20 opacity-50">
                 <FlaskConical className="w-16 h-16 mb-4 animate-pulse" />
                 <p className="text-sm font-bold tracking-widest uppercase">Select components to start synthesis</p>
               </div>
