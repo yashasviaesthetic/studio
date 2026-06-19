@@ -1,0 +1,29 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-aesthetic",
+      "description": "Dreamy aesthetic moodboard with soft pastel colors",
+      "imageUrl": "https://picsum.photos/seed/aesthetic-1/1200/800",
+      "imageHint": "dreamy pastel"
+    },
+    {
+      "id": "cottagecore",
+      "description": "Cottagecore aesthetic with flowers and soft sunlight",
+      "imageUrl": "https://picsum.photos/seed/cottage/400/600",
+      "imageHint": "flowers cottage"
+    },
+    {
+      "id": "dark-academia",
+      "description": "Dark academia library with old books",
+      "imageUrl": "https://picsum.photos/seed/academia/400/600",
+      "imageHint": "dark library"
+    },
+    {
+      "id": "cyberpunk",
+      "description": "Cyberpunk neon city streets",
+      "imageUrl": "https://picsum.photos/seed/cyber/400/600",
+      "imageHint": "neon city"
+    }
+  ]
+}
