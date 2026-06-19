@@ -21,6 +21,18 @@ const ANALYZING_MESSAGES = [
   "Preparing your Aesthetic Passport..."
 ];
 
+/**
+ * Fisher-Yates Shuffle Algorithm for better randomization
+ */
+function shuffleQuestions(array: QuizQuestion[]) {
+  const shuffled = [...array];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
 export default function QuizPage() {
   const router = useRouter();
   const [userName, setUserName] = useState("");
@@ -32,9 +44,9 @@ export default function QuizPage() {
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isTransitioning, setIsTransitioning] = useState(false);
 
-  // Randomize 20 unique questions from the total pool
+  // Randomize 20 truly unique questions from the total pool
   useEffect(() => {
-    const shuffled = [...QUIZ_QUESTIONS].sort(() => 0.5 - Math.random());
+    const shuffled = shuffleQuestions(QUIZ_QUESTIONS);
     setSessionQuestions(shuffled.slice(0, 20));
   }, []);
 
