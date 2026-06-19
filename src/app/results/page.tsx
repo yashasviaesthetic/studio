@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Sparkles } from "@/components/Sparkles";
 import { GlassContainer } from "@/components/GlassContainer";
@@ -10,6 +10,7 @@ import { Trophy, Share2, RefreshCcw, Sparkle, Star, Crown, ChevronDown, ChevronU
 import { QuizResult, AestheticDetail } from "@/lib/types";
 import { generateAestheticDnaAnalysis } from "@/ai/flows/generate-aesthetic-dna-analysis";
 import { AESTHETICS } from "@/lib/data/aesthetics";
+import { DNACodeCard } from "@/components/DNACodeCard";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
@@ -59,19 +60,28 @@ export default function ResultsPage() {
     }
   };
 
+  const allAesthetics = useMemo(() => {
+    if (!result) return [];
+    const rawScores = Object.entries(result.scores);
+    const maxRawScore = Math.max(...rawScores.map(([, s]) => s)) || 1;
+    
+    return AESTHETICS.map(a => {
+      const score = result.scores[a.name] || 0;
+      const percent = Math.round((score / maxRawScore) * 100);
+      return { ...a, percent };
+    }).sort((a, b) => b.percent - a.percent);
+  }, [result]);
+
+  const topThree = useMemo(() => allAesthetics.slice(0, 3), [allAesthetics]);
+
+  const dnaCode = useMemo(() => {
+    if (topThree.length < 3) return "";
+    const initials = topThree.map(a => a.name.charAt(0)).join('').toUpperCase();
+    const sum = topThree.reduce((acc, a) => acc + a.percent, 0);
+    return `${initials}-${sum}`;
+  }, [topThree]);
+
   if (!result) return null;
-
-  // Normalization logic
-  const rawScores = Object.entries(result.scores);
-  const maxRawScore = Math.max(...rawScores.map(([, s]) => s)) || 1;
-  
-  const allAesthetics = AESTHETICS.map(a => {
-    const score = result.scores[a.name] || 0;
-    const percent = Math.round((score / maxRawScore) * 100);
-    return { ...a, percent };
-  }).sort((a, b) => b.percent - a.percent);
-
-  const topThree = allAesthetics.slice(0, 3);
 
   return (
     <main className="min-h-screen py-20 px-6 relative bg-background/50">
@@ -82,16 +92,16 @@ export default function ResultsPage() {
           <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-primary/20 text-primary-foreground text-sm font-bold mb-6 border border-primary/20 backdrop-blur-sm">
             <Crown className="w-4 h-4" /> Comprehensive Analysis Complete
           </div>
-          <h1 className="font-headline text-6xl md:text-8xl font-bold mb-6 tracking-tight text-gradient">
+          <h1 className="font-headline text-6xl md:text-8xl font-bold mb-6 tracking-tight text-gradient text-center">
             Your Aesthetic DNA
           </h1>
-          <p className="text-muted-foreground text-xl max-w-2xl mx-auto">
+          <p className="text-muted-foreground text-xl max-w-2xl mx-auto text-center">
             A precise synthesis across 50 cultural archetypes, normalized for your unique profile.
           </p>
         </header>
 
         {/* Podium Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24 items-end">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 items-end">
           <div className="order-2 md:order-1">
             <ResultPodiumCard aesthetic={topThree[1]} rank={2} color="slate" />
           </div>
@@ -102,6 +112,9 @@ export default function ResultsPage() {
             <ResultPodiumCard aesthetic={topThree[2]} rank={3} color="orange" />
           </div>
         </div>
+
+        {/* DNA Code Card */}
+        {dnaCode && <DNACodeCard code={dnaCode} />}
 
         {/* AI Stylist Synthesis */}
         <section className="mb-24">
