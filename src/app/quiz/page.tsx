@@ -4,11 +4,9 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { QUIZ_QUESTIONS } from "@/lib/data/quiz";
-import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { Sparkles } from "@/components/Sparkles";
 import { ArrowLeft, Check, Sparkle, User, ArrowRight } from "lucide-react";
-import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { QuizQuestion } from "@/lib/types";
 import { Input } from "@/components/ui/input";
@@ -24,6 +22,7 @@ export default function QuizPage() {
 
   // Randomize 30 questions on mount
   useEffect(() => {
+    // Shuffle and pick 30 unique questions
     const shuffled = [...QUIZ_QUESTIONS].sort(() => 0.5 - Math.random());
     setSessionQuestions(shuffled.slice(0, 30));
   }, []);
@@ -173,52 +172,10 @@ export default function QuizPage() {
             <div className="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full opacity-50" />
           </div>
 
-          <div className={cn(
-            "grid gap-6 md:gap-8 max-w-5xl mx-auto",
-            currentQuestion.type === 'image' ? "grid-cols-2 md:grid-cols-2 lg:grid-cols-4" : "grid-cols-1 md:grid-cols-2"
-          )}>
+          <div className="grid gap-6 md:gap-8 max-w-3xl mx-auto grid-cols-1">
             {currentQuestion.options.map((option, index) => {
               const isSelected = answers[currentQuestion.id] === index;
               
-              if (currentQuestion.type === 'image' && option.imageUrl) {
-                return (
-                  <button
-                    key={index}
-                    onClick={() => handleSelectOption(index)}
-                    className={cn(
-                      "group relative aspect-[3/4] rounded-[2rem] md:rounded-[2.5rem] overflow-hidden transition-all duration-500 hover:scale-[1.03] active:scale-95 shadow-xl",
-                      isSelected ? "ring-4 ring-primary ring-offset-4 ring-offset-background" : "glass border-white/20"
-                    )}
-                  >
-                    <Image 
-                      src={option.imageUrl} 
-                      alt={option.text}
-                      fill
-                      data-ai-hint={option.imageHint}
-                      className={cn(
-                        "object-cover transition-all duration-1000 group-hover:scale-110",
-                        isSelected ? "scale-110 brightness-75" : "brightness-90"
-                      )}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80" />
-                    
-                    {isSelected && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-primary/20 backdrop-blur-[2px]">
-                        <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-2xl scale-110 transition-transform">
-                          <Check className="text-primary w-6 h-6 stroke-[4]" />
-                        </div>
-                      </div>
-                    )}
-                    
-                    <div className="absolute bottom-6 left-6 right-6">
-                      <span className="text-white text-lg font-bold leading-tight drop-shadow-md block transform group-hover:-translate-y-1 transition-transform">
-                        {option.text}
-                      </span>
-                    </div>
-                  </button>
-                );
-              }
-
               return (
                 <button
                   key={index}
