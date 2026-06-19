@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { Navigation } from '@/components/Navigation';
+import { Footer } from '@/components/Footer';
 
 export const metadata: Metadata = {
   title: 'Aesthetic DNA | Discover Your Unique Style',
@@ -26,6 +27,7 @@ export default function RootLayout({
         <div className="pt-20">
           {children}
         </div>
+        <Footer />
         <Toaster />
       </body>
     </html>

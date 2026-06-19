@@ -62,7 +62,7 @@ export function Navigation() {
             <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-secondary flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
               <Sparkles className="text-white w-6 h-6" />
             </div>
-            <span className="font-headline text-2xl font-bold tracking-tight text-gradient hidden lg:block">Aesthetic DNA</span>
+            <span className="font-headline text-2xl font-bold tracking-tight text-gradient hidden sm:block">Aesthetic DNA</span>
           </Link>
 
           {/* Desktop Nav */}
@@ -109,7 +109,10 @@ export function Navigation() {
       )}>
         <div className="p-8 h-full flex flex-col">
           <div className="flex justify-between items-center mb-12">
-            <span className="font-headline text-2xl font-bold text-gradient">Hub Explorer</span>
+            <div className="flex items-center gap-2">
+              <Sparkles className="text-primary w-6 h-6" />
+              <span className="font-headline text-2xl font-bold text-gradient">Aesthetic DNA</span>
+            </div>
             <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)} className="rounded-full glass">
               <X className="w-6 h-6" />
             </Button>
@@ -134,7 +137,7 @@ export function Navigation() {
           </div>
 
           <div className="mt-auto pt-8 border-t border-white/10 text-center">
-            <p className="text-[10px] font-black uppercase tracking-[0.4em] opacity-30">The Aesthetic Hub</p>
+            <p className="text-[10px] font-black uppercase tracking-[0.4em] opacity-30">Aesthetic DNA Hub</p>
           </div>
         </div>
       </div>
