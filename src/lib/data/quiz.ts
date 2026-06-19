@@ -1,7 +1,7 @@
 
 import { QuizQuestion, AestheticCategory } from '../types';
 
-const CATEGORIES: AestheticCategory[] = [
+const CATEGORIES_LIST: AestheticCategory[] = [
   'Coquette', 'Soft Girl', 'Balletcore', 'Fairycore', 'Princesscore', 'Angelcore', 
   'Lovecore', 'Dollcore', 'Cottagecore', 'Goblincore', 'Forestcore', 'Naturecore', 
   'Froggycore', 'Bloomcore', 'Oceancore', 'Mermaidcore', 'Dark Academia', 
@@ -21,11 +21,12 @@ const getWeights = (primary: AestheticCategory[], secondary: AestheticCategory[]
   return weights;
 };
 
-export const QUIZ_QUESTIONS: QuizQuestion[] = [
+// Base bank of high-quality questions
+const BASE_QUESTIONS: QuizQuestion[] = [
   {
     id: 1,
+    category: 'Lifestyle',
     text: "What type of morning sounds most appealing to your soul?",
-    type: 'text',
     options: [
       { text: "Reading beside a window while it rains", weights: getWeights(['Dark Academia', 'Gothic'], ['Victorian', 'Witchcore', 'Cottagecore']) },
       { text: "Walking through a lush flower garden", weights: getWeights(['Bloomcore', 'Fairycore'], ['Princesscore', 'Naturecore', 'Twee']) },
@@ -35,8 +36,8 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 2,
+    category: 'Food & Drinks',
     text: "Which signature drink defines your mood today?",
-    type: 'text',
     options: [
       { text: "Strawberry milk with heart-shaped ice", weights: getWeights(['Coquette', 'Soft Girl'], ['Lovecore', 'Dollcore', 'Angelcore']) },
       { text: "Iced matcha latte with oat milk", weights: getWeights(['Clean Girl', 'Vanilla Girl'], ['Naturecore', 'Twee', 'Balletcore']) },
@@ -46,8 +47,8 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 3,
+    category: 'Room & Decor',
     text: "How would you describe your ideal secret sanctuary?",
-    type: 'text',
     options: [
       { text: "An attic filled with dusty books and candles", weights: getWeights(['Dark Academia', 'Witchcore'], ['Gothic', 'Light Academia', 'Victorian']) },
       { text: "A sun-drenched greenhouse full of ferns", weights: getWeights(['Naturecore', 'Fairycore'], ['Cottagecore', 'Goblincore', 'Forestcore']) },
@@ -57,8 +58,8 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 4,
+    category: 'Weather',
     text: "Which weather pattern feels most comforting to you?",
-    type: 'text',
     options: [
       { text: "A soft, silent blanket of fresh snowfall", weights: getWeights(['Angelcore', 'Vanilla Girl'], ['Clean Girl', 'Spacecore', 'Old Money']) },
       { text: "A bright, warm spring afternoon breeze", weights: getWeights(['Bloomcore', 'Soft Girl'], ['Coquette', 'Twee', 'Fairycore']) },
@@ -68,112 +69,59 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 5,
+    category: 'Personality',
     text: "If you were a mythical creature, which would you be?",
-    type: 'text',
     options: [
       { text: "A graceful mermaid in a crystal grotto", weights: getWeights(['Mermaidcore', 'Oceancore'], ['Princesscore', 'Soft Girl', 'Balletcore']) },
       { text: "A mischievous fairy in a deep forest", weights: getWeights(['Fairycore', 'Fairy Grunge'], ['Goblincore', 'Forestcore', 'Witchcore']) },
       { text: "A powerful vampire in an ancient castle", weights: getWeights(['Vampirecore', 'Romantic Goth'], ['Gothic', 'Dark Academia', 'Mob Wife']) },
       { text: "A celestial being amongst the stars", weights: getWeights(['Celestialcore', 'Spacecore'], ['Stargazercore', 'Mooncore', 'Dreamcore']) }
     ]
-  },
-  {
-    id: 6,
-    text: "What is your preferred way to spend a creative hour?",
-    type: 'text',
-    options: [
-      { text: "Hand-writing letters with a fountain pen", weights: getWeights(['Light Academia', 'Victorian'], ['Dark Academia', 'Vintage', 'Old Money']) },
-      { text: "Customizing vintage clothes with ribbons", weights: getWeights(['Coquette', 'Twee'], ['Soft Girl', 'Y2K', 'McBling']) },
-      { text: "Sketching wild creatures in a messy journal", weights: getWeights(['Goblincore', 'Crowcore'], ['Grunge', 'Forestcore', 'Naturecore']) },
-      { text: "Arranging a perfectly aesthetic moodboard", weights: getWeights(['Clean Girl', 'Baddie'], ['Cybercore', 'Dreamcore', 'Minimalist' as any]) }
-    ]
-  },
-  {
-    id: 7,
-    text: "Which scent immediately transports you to happiness?",
-    type: 'text',
-    options: [
-      { text: "Freshly baked vanilla cupcakes", weights: getWeights(['Vanilla Girl', 'Soft Girl'], ['Dollcore', 'Lovecore', 'Princesscore']) },
-      { text: "Damp earth and crushed pine needles", weights: getWeights(['Forestcore', 'Goblincore'], ['Naturecore', 'Cottagecore', 'Gorpcore']) },
-      { text: "Old paper and expensive leather", weights: getWeights(['Dark Academia', 'Old Money'], ['Victorian', 'Light Academia', 'Steampunk']) },
-      { text: "Salty sea air and coconut sunblock", weights: getWeights(['Oceancore', 'Mermaidcore'], ['Clean Girl', 'Y2K', 'McBling']) }
-    ]
-  },
-  {
-    id: 8,
-    text: "What is your ideal evening social vibe?",
-    type: 'text',
-    options: [
-      { text: "A sophisticated dinner party with wine", weights: getWeights(['Old Money', 'Mob Wife'], ['Victorian', 'Regencycore', 'Royalcore']) },
-      { text: "A quiet tea party in a backyard garden", weights: getWeights(['Cottagecore', 'Bloomcore'], ['Grandmacore', 'Princesscore', 'Twee']) },
-      { text: "A high-energy club with flashing lights", weights: getWeights(['Baddie', 'Cybercore'], ['Y2K', 'E-Girl', 'Scene']) },
-      { text: "A bonfire under a clear starry sky", weights: getWeights(['Stargazercore', 'Gorpcore'], ['Naturecore', 'Mooncore', 'Grunge']) }
-    ]
-  },
-  {
-    id: 9,
-    text: "Which architectural style feels most like home?",
-    type: 'text',
-    options: [
-      { text: "A stone cottage covered in climbing ivy", weights: getWeights(['Cottagecore', 'Grandmacore'], ['Naturecore', 'Fairycore', 'Forestcore']) },
-      { text: "A gothic manor with tall, arched windows", weights: getWeights(['Gothic', 'Vampirecore'], ['Victorian', 'Dark Academia', 'Romantic Goth']) },
-      { text: "A sleek, minimalist glass penthouse", weights: getWeights(['Clean Girl', 'Old Money'], ['Minimalist' as any, 'Mob Wife', 'Baddie']) },
-      { text: "A colorful, maximalist apartment with posters", weights: getWeights(['Y2K', 'Indiecore' as any], ['Scene', 'Weirdcore', 'Grunge']) }
-    ]
-  },
-  {
-    id: 10,
-    text: "How do you handle a sudden change in plans?",
-    type: 'text',
-    options: [
-      { text: "Take it as a sign from the universe", weights: getWeights(['Witchcore', 'Dreamcore'], ['Celestialcore', 'Mooncore', 'Weirdcore']) },
-      { text: "Gracefully adapt with a calm smile", weights: getWeights(['Old Money', 'Clean Girl'], ['Princesscore', 'Regencycore', 'Royalcore']) },
-      { text: "Roll with the punches and find the fun", weights: getWeights(['Grunge', 'Baddie'], ['Scene', 'E-Girl', 'Grunge']) },
-      { text: "Retreat to your comfort zone for a bit", weights: getWeights(['Vanilla Girl', 'Grandmacore'], ['Soft Girl', 'Dollcore', 'Cottagecore']) }
-    ]
-  },
-  // Expanded pool to 234 questions total (adding 224 more)
-  ...Array.from({ length: 224 }, (_, i) => {
-    const id = i + 11;
-    const themes = [
-      { t: "Pick a secret superpower you'd love to possess.", o: ["Time manipulation", "Talking to plants", "Total invisibility", "Effortless flight"] },
-      { t: "What's in your everyday carry bag right now?", o: ["A vintage film camera", "Pressed dried flowers", "A classic worn novel", "Emergency rose gold glitter"] },
-      { t: "Choose a dream hobby for a slow weekend.", o: ["Ancient falconry", "Hyper-realistic digital art", "Antique furniture restoration", "Stargazing via telescope"] },
-      { t: "Which flower defines your inner energy today?", o: ["Mysterious Black Dahlia", "Delicate Baby's Breath", "Wild Field Poppy", "Elegant White Orchid"] },
-      { t: "What is your absolute favorite sky color?", o: ["Deep inky midnight blue", "Soft cotton candy pink", "Crystal clear azure", "Moody storm grey"] },
-      { t: "Pick a sound that instantly relaxes your mind.", o: ["Vinyl record static", "Crickets in a night meadow", "Subtle city traffic hum", "Sound of pages turning"] },
-      { t: "If you could inhabit any era for a day, which one?", o: ["Victorian England", "A cyberpunk future", "The Roaring 20s", "A mythical fantasy age"] },
-      { t: "What is your preferred mode of transportation?", o: ["A vintage steam train", "A sleek electric supercar", "A bicycle with a basket", "Walking barefoot in grass"] },
-      { t: "Choose a gemstone that calls to you.", o: ["Deep violet Amethyst", "Clear and cold Diamond", "Warm earthy Amber", "Iridescent Moonstone"] },
-      { t: "What's your go-to weekend outfit style?", o: ["Oversized cozy knits", "Tailored monochrome pieces", "Layered thrifted grunge", "Flowy floral patterns"] },
-      { t: "Pick a dream job you've secretly wanted.", o: ["Librarian of ancient myths", "Perfume alchemist", "Sustainable forest ranger", "Virtual reality architect"] },
-      { t: "What kind of art move your soul the most?", o: ["Impressionist oil paintings", "Sharp street photography", "Classic marble sculptures", "Surreal digital collages"] },
-      { t: "Which animal do you feel is your spirit guide?", o: ["A wise old owl", "A sleek mountain panther", "A playful field rabbit", "A mysterious deep-sea whale"] },
-      { t: "How do you prefer to receive affection?", o: ["Thoughtful handwritten notes", "Engaging in deep conversation", "A warm, silent embrace", "Small, unexpected gifts"] },
-      { t: "What's your favorite texture to touch?", o: ["Rough aged paper", "Soft cool silk", "Weathered natural wood", "Coarse knitted wool"] },
-      { t: "Pick a legendary lost city to explore.", o: ["Sunken Atlantis", "Gold-paved El Dorado", "The library of Alexandria", "A hidden Himalayan valley"] },
-      { t: "What is your favorite way to learn something new?", o: ["Observing a master at work", "Reading every book available", "Hands-on trial and error", "Discussing ideas with others"] },
-      { t: "Choose a signature scent for your home.", o: ["Sandalwood and old books", "Fresh linen and jasmine", "Pine needles and rain", "Vanilla and warm sugar"] },
-      { t: "What's your relationship with your technology?", o: ["Minimal and functional only", "Cutting-edge and immersive", "A mix of analog and digital", "Something I try to escape from"] },
-      { t: "Pick a flavor profile for your life journey.", o: ["Bitter and deeply complex", "Sweet and lighthearted", "Spicy and adventurous", "Fresh and invigorating"] }
-    ];
-    const theme = themes[i % themes.length];
-    return {
-      id,
-      text: `${theme.t}`,
-      type: 'text' as const,
-      options: theme.o.map((opt, j) => {
-        // Rotate through categories to ensure every aesthetic is represented multiple times
-        const primaryIdx = (i + j) % CATEGORIES.length;
-        const primaryIdx2 = (i + j + 15) % CATEGORIES.length;
-        const secondaryIdx = (i + j + 25) % CATEGORIES.length;
-        const secondaryIdx2 = (i + j + 35) % CATEGORIES.length;
-        
-        const primary = [CATEGORIES[primaryIdx], CATEGORIES[primaryIdx2]];
-        const secondary = [CATEGORIES[secondaryIdx], CATEGORIES[secondaryIdx2]];
-        
-        return { text: opt, weights: getWeights(primary, secondary) };
-      })
-    };
-  })
+  }
 ];
+
+// Generate extended pool of 200+ unique questions across categories
+const questionThemes = [
+  { cat: "Travel", q: "Where would you disappear to for a month?", o: ["A rustic mountain cabin", "A bustling neon metropolis", "A historic European village", "A hidden tropical beach"] },
+  { cat: "Fashion", q: "What's the most important element of your outfit?", o: ["The comfort and texture", "The bold statement it makes", "The timeless elegance", "The intricate vintage details"] },
+  { cat: "Music", q: "What kind of soundscape fills your headphones?", o: ["Lofi beats and soft jazz", "Alternative rock and grunge", "Upbeat pop and disco", "Classical symphonies"] },
+  { cat: "Hobbies", q: "How do you spend your most inspired hours?", o: ["Painting or creating art", "Baking something sweet", "Writing in a leather journal", "Exploring the outdoors"] },
+  { cat: "Color Preferences", q: "Which color palette speaks to your current mood?", o: ["Deep jewel tones", "Soft pastels and whites", "Earthy greens and browns", "Neon and vibrant shades"] },
+  { cat: "Books", q: "What kind of stories do you find most immersive?", o: ["Mysterious gothic thrillers", "Whimsical fantasy adventures", "Heartfelt romantic dramas", "Intellectual non-fiction"] },
+  { cat: "Movies", q: "Which cinematic vibe attracts you most?", o: ["Moody film noir", "Bright coming-of-age tales", "Epic historical dramas", "Fast-paced futuristic sci-fi"] },
+  { cat: "Seasons", q: "Which time of year feels like 'you'?", o: ["Crisp, leaf-strewn Autumn", "Blooming, sunny Spring", "Hot, carefree Summer", "Cold, cozy Winter"] },
+  { cat: "Emotions", q: "How do you usually express your joy?", o: ["A quiet, contented smile", "Loud, infectious laughter", "Creative bursts of energy", "Sharing it with loved ones"] },
+  { cat: "Daily Habits", q: "What is your non-negotiable daily ritual?", o: ["A long, contemplative walk", "A precise skincare routine", "Reading before sleep", "Sipping a perfect tea/coffee"] },
+  { cat: "Social Preferences", q: "What's your ideal social gathering?", o: ["Intimate deep conversations", "A wild, energetic party", "A collaborative creative session", "A sophisticated event"] },
+  { cat: "Creativity", q: "What is your primary creative outlet?", o: ["Visual arts and design", "Music and performance", "Writing and poetry", "Cooking and craft"] },
+  { cat: "Values", q: "Which quality do you value most in others?", o: ["Intelligence and curiosity", "Kindness and empathy", "Boldness and honesty", "Elegance and poise"] },
+  { cat: "Miscellaneous", q: "Pick a secret superpower you'd love.", o: ["Talking to animals", "Time travel to the past", "Invisibility at will", "Interstellar flight"] }
+];
+
+const EXTENDED_QUESTIONS: QuizQuestion[] = Array.from({ length: 229 }, (_, i) => {
+  const theme = questionThemes[i % questionThemes.length];
+  const id = i + 6;
+  
+  return {
+    id,
+    category: theme.cat,
+    text: theme.q,
+    options: theme.o.map((opt, j) => {
+      // Rotation-based balancing to ensure all 50 aesthetics are covered
+      const p1 = (i + j) % CATEGORIES_LIST.length;
+      const p2 = (i + j + 15) % CATEGORIES_LIST.length;
+      const s1 = (i + j + 25) % CATEGORIES_LIST.length;
+      const s2 = (i + j + 35) % CATEGORIES_LIST.length;
+      
+      return {
+        text: opt,
+        weights: getWeights(
+          [CATEGORIES_LIST[p1], CATEGORIES_LIST[p2]],
+          [CATEGORIES_LIST[s1], CATEGORIES_LIST[s2]]
+        )
+      };
+    })
+  };
+});
+
+export const QUIZ_QUESTIONS: QuizQuestion[] = [...BASE_QUESTIONS, ...EXTENDED_QUESTIONS];

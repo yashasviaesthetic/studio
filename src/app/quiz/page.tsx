@@ -6,26 +6,55 @@ import { useRouter } from "next/navigation";
 import { QUIZ_QUESTIONS } from "@/lib/data/quiz";
 import { Button } from "@/components/ui/button";
 import { Sparkles } from "@/components/Sparkles";
-import { ArrowLeft, Check, Sparkle, User, ArrowRight } from "lucide-react";
+import { ArrowLeft, Check, Sparkle, User, ArrowRight, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { QuizQuestion } from "@/lib/types";
 import { Input } from "@/components/ui/input";
+import { Progress } from "@/components/ui/progress";
+
+const ANALYZING_MESSAGES = [
+  "Analyzing your personality...",
+  "Matching your style preferences...",
+  "Comparing all 50 aesthetics...",
+  "Calculating your compatibility...",
+  "Creating your Aesthetic DNA...",
+  "Preparing your Aesthetic Passport..."
+];
 
 export default function QuizPage() {
   const router = useRouter();
   const [userName, setUserName] = useState("");
   const [isEnteringName, setIsEnteringName] = useState(true);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [analyzingIndex, setAnalyzingIndex] = useState(0);
   const [sessionQuestions, setSessionQuestions] = useState<QuizQuestion[]>([]);
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isTransitioning, setIsTransitioning] = useState(false);
 
-  // Randomize 20 questions on mount for a faster session
+  // Randomize 20 unique questions from the total pool
   useEffect(() => {
-    // Shuffle and pick 20 unique questions from the total pool of 234
     const shuffled = [...QUIZ_QUESTIONS].sort(() => 0.5 - Math.random());
     setSessionQuestions(shuffled.slice(0, 20));
   }, []);
+
+  // Handle Analyzing Sequence
+  useEffect(() => {
+    if (isAnalyzing) {
+      const interval = setInterval(() => {
+        setAnalyzingIndex((prev) => (prev + 1) % ANALYZING_MESSAGES.length);
+      }, 700);
+      
+      const timeout = setTimeout(() => {
+        calculateFinalScores();
+      }, 4200);
+
+      return () => {
+        clearInterval(interval);
+        clearTimeout(timeout);
+      };
+    }
+  }, [isAnalyzing]);
 
   const handleStartQuiz = (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,7 +68,7 @@ export default function QuizPage() {
   const progress = ((currentStep + 1) / totalSteps) * 100;
 
   const handleSelectOption = (optionIndex: number) => {
-    if (isTransitioning) return;
+    if (isTransitioning || isAnalyzing) return;
 
     const newAnswers = { ...answers, [currentQuestion.id]: optionIndex };
     setAnswers(newAnswers);
@@ -50,6 +79,8 @@ export default function QuizPage() {
         setCurrentStep(currentStep + 1);
         setIsTransitioning(false);
       }, 400);
+    } else {
+      setIsAnalyzing(true);
     }
   };
 
@@ -78,8 +109,28 @@ export default function QuizPage() {
   if (sessionQuestions.length === 0) {
     return (
       <div className="min-h-screen flex items-center justify-center glass">
-        <Sparkle className="w-10 h-10 animate-spin text-primary" />
+        <Loader2 className="w-10 h-10 animate-spin text-primary" />
       </div>
+    );
+  }
+
+  if (isAnalyzing) {
+    return (
+      <main className="min-h-screen flex flex-col items-center justify-center relative p-6 bg-background">
+        <Sparkles />
+        <div className="z-10 text-center space-y-8 max-w-lg">
+          <div className="relative inline-block">
+             <div className="absolute -inset-8 bg-primary/20 rounded-full blur-3xl animate-pulse" />
+             <Loader2 className="w-20 h-20 animate-spin text-primary relative z-10 mx-auto" />
+          </div>
+          <div className="space-y-2">
+            <h2 className="font-headline text-3xl md:text-4xl font-bold transition-all duration-500 animate-in fade-in slide-in-from-bottom-4">
+              {ANALYZING_MESSAGES[analyzingIndex]}
+            </h2>
+            <p className="text-muted-foreground font-medium uppercase tracking-[0.2em] text-xs">Processing sequence...</p>
+          </div>
+        </div>
+      </main>
     );
   }
 
@@ -115,9 +166,6 @@ export default function QuizPage() {
     );
   }
 
-  const isLastStep = currentStep === totalSteps - 1;
-  const isQuestionAnswered = answers[currentQuestion.id] !== undefined;
-
   return (
     <main className="min-h-screen py-10 md:py-20 px-4 md:px-6 relative overflow-hidden flex flex-col items-center bg-background/50">
       <Sparkles />
@@ -139,24 +187,23 @@ export default function QuizPage() {
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border-primary/20 mb-1">
                 <Sparkle className="w-3 h-3 text-primary animate-spin-slow" />
                 <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">
-                  Sequence {currentStep + 1} of {totalSteps}
+                  Question {currentStep + 1} of {totalSteps}
                 </span>
               </div>
-              {userName && (
-                <div className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest mt-2">
-                  Analyzing for {userName}
-                </div>
-              )}
+              <div className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest mt-2">
+                Category: {currentQuestion.category}
+              </div>
             </div>
 
             <div className="w-24" />
           </div>
           
-          <div className="w-full h-2 bg-muted/20 rounded-full overflow-hidden glass border-none p-[2px]">
-            <div 
-              className="h-full bg-gradient-to-r from-primary via-secondary to-accent rounded-full transition-all duration-700 ease-in-out" 
-              style={{ width: `${progress}%` }} 
-            />
+          <div className="w-full space-y-2">
+            <Progress value={progress} className="h-2 glass border-none overflow-hidden" />
+            <div className="flex justify-between text-[10px] font-bold text-muted-foreground uppercase tracking-widest px-1">
+              <span>Identity Mapping</span>
+              <span>{Math.round(progress)}% Complete</span>
+            </div>
           </div>
         </div>
 
@@ -204,18 +251,6 @@ export default function QuizPage() {
               );
             })}
           </div>
-
-          {isLastStep && isQuestionAnswered && (
-            <div className="mt-24 text-center animate-in fade-in slide-in-from-bottom-12 duration-1000">
-              <Button 
-                size="lg" 
-                onClick={calculateFinalScores}
-                className="h-20 md:h-24 px-12 md:px-20 rounded-full text-2xl md:text-3xl shadow-[0_20px_60px_-15px_rgba(var(--primary),0.5)] hover:scale-105 active:scale-95 transition-all bg-gradient-to-r from-primary via-secondary to-accent border-none text-white font-black"
-              >
-                Reveal {userName ? `${userName}'s` : 'My'} Aesthetic DNA
-              </Button>
-            </div>
-          )}
         </div>
       </div>
     </main>
