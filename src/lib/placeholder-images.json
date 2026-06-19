@@ -1,3 +1,340 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "q3-a",
+      "description": "A pastel bedroom with bows, lace, soft lighting, and plush pillows",
+      "imageUrl": "https://picsum.photos/seed/q3a/600/600",
+      "imageHint": "pastel bedroom bows"
+    },
+    {
+      "id": "q3-b",
+      "description": "A cozy wooden cottage bedroom with plants and warm blankets",
+      "imageUrl": "https://picsum.photos/seed/q3b/600/600",
+      "imageHint": "cozy cottage bedroom"
+    },
+    {
+      "id": "q3-c",
+      "description": "A luxurious beige modern bedroom with marble and gold accents",
+      "imageUrl": "https://picsum.photos/seed/q3c/600/600",
+      "imageHint": "luxury beige bedroom"
+    },
+    {
+      "id": "q3-d",
+      "description": "A dark bedroom filled with books, candles, vintage furniture, and deep colors",
+      "imageUrl": "https://picsum.photos/seed/q3d/600/600",
+      "imageHint": "dark library bedroom"
+    },
+    {
+      "id": "q5-a",
+      "description": "Pink roses",
+      "imageUrl": "https://picsum.photos/seed/q5a/600/600",
+      "imageHint": "pink roses bouquet"
+    },
+    {
+      "id": "q5-b",
+      "description": "Colorful wildflowers",
+      "imageUrl": "https://picsum.photos/seed/q5b/600/600",
+      "imageHint": "wildflowers bouquet"
+    },
+    {
+      "id": "q5-c",
+      "description": "Lavender bouquet",
+      "imageUrl": "https://picsum.photos/seed/q5c/600/600",
+      "imageHint": "lavender bouquet"
+    },
+    {
+      "id": "q5-d",
+      "description": "White lilies",
+      "imageUrl": "https://picsum.photos/seed/q5d/600/600",
+      "imageHint": "white lilies bouquet"
+    },
+    {
+      "id": "q8-a",
+      "description": "A cute pastel dessert café",
+      "imageUrl": "https://picsum.photos/seed/q8a/600/600",
+      "imageHint": "pastel dessert cafe"
+    },
+    {
+      "id": "q8-b",
+      "description": "A rustic countryside café with wooden furniture",
+      "imageUrl": "https://picsum.photos/seed/q8b/600/600",
+      "imageHint": "rustic cottage cafe"
+    },
+    {
+      "id": "q8-c",
+      "description": "An elegant luxury café with marble tables",
+      "imageUrl": "https://picsum.photos/seed/q8c/600/600",
+      "imageHint": "luxury marble cafe"
+    },
+    {
+      "id": "q8-d",
+      "description": "A cozy bookstore café",
+      "imageUrl": "https://picsum.photos/seed/q8d/600/600",
+      "imageHint": "bookstore cafe cozy"
+    },
+    {
+      "id": "q11-a",
+      "description": "Ribbon cardigan, pleated skirt, Mary Jane shoes",
+      "imageUrl": "https://picsum.photos/seed/q11a/600/800",
+      "imageHint": "coquette fashion outfit"
+    },
+    {
+      "id": "q11-b",
+      "description": "Oversized sweater, long skirt, boots",
+      "imageUrl": "https://picsum.photos/seed/q11b/600/800",
+      "imageHint": "cottagecore fashion outfit"
+    },
+    {
+      "id": "q11-c",
+      "description": "Black layered gothic outfit with platform boots",
+      "imageUrl": "https://picsum.photos/seed/q11c/600/800",
+      "imageHint": "gothic fashion outfit"
+    },
+    {
+      "id": "q11-d",
+      "description": "Elegant beige blazer with tailored trousers",
+      "imageUrl": "https://picsum.photos/seed/q11d/600/800",
+      "imageHint": "old money fashion outfit"
+    },
+    {
+      "id": "q14-a",
+      "description": "A park filled with cherry blossoms",
+      "imageUrl": "https://picsum.photos/seed/q14a/1200/800",
+      "imageHint": "cherry blossoms park"
+    },
+    {
+      "id": "q14-b",
+      "description": "A peaceful forest trail",
+      "imageUrl": "https://picsum.photos/seed/q14b/1200/800",
+      "imageHint": "peaceful forest trail"
+    },
+    {
+      "id": "q14-c",
+      "description": "A moonlit lake beneath a starry sky",
+      "imageUrl": "https://picsum.photos/seed/q14c/1200/800",
+      "imageHint": "moonlit starry lake"
+    },
+    {
+      "id": "q14-d",
+      "description": "A crystal-clear ocean beach",
+      "imageUrl": "https://picsum.photos/seed/q14d/1200/800",
+      "imageHint": "crystal ocean beach"
+    },
+    {
+      "id": "q17-a",
+      "description": "Ballet flats with ribbons",
+      "imageUrl": "https://picsum.photos/seed/q17a/600/600",
+      "imageHint": "ballet flats ribbons"
+    },
+    {
+      "id": "q17-b",
+      "description": "Brown hiking boots",
+      "imageUrl": "https://picsum.photos/seed/q17b/600/600",
+      "imageHint": "brown hiking boots"
+    },
+    {
+      "id": "q17-c",
+      "description": "Chunky black platform boots",
+      "imageUrl": "https://picsum.photos/seed/q17c/600/600",
+      "imageHint": "black platform boots"
+    },
+    {
+      "id": "q17-d",
+      "description": "Classic leather loafers",
+      "imageUrl": "https://picsum.photos/seed/q17d/600/600",
+      "imageHint": "leather loafers classic"
+    },
+    {
+      "id": "q19-a",
+      "description": "Cozy window seat with lace curtains",
+      "imageUrl": "https://picsum.photos/seed/q19a/600/800",
+      "imageHint": "window seat lace"
+    },
+    {
+      "id": "q19-b",
+      "description": "Wooden cabin surrounded by plants",
+      "imageUrl": "https://picsum.photos/seed/q19b/600/800",
+      "imageHint": "wooden cabin plants"
+    },
+    {
+      "id": "q19-c",
+      "description": "Grand vintage library",
+      "imageUrl": "https://picsum.photos/seed/q19c/600/800",
+      "imageHint": "grand vintage library"
+    },
+    {
+      "id": "q19-d",
+      "description": "Modern luxury lounge with marble accents",
+      "imageUrl": "https://picsum.photos/seed/q19d/600/800",
+      "imageHint": "luxury marble lounge"
+    },
+    {
+      "id": "q21-a",
+      "description": "Soft curls with ribbons",
+      "imageUrl": "https://picsum.photos/seed/q21a/600/600",
+      "imageHint": "curls ribbons hair"
+    },
+    {
+      "id": "q21-b",
+      "description": "Loose natural waves",
+      "imageUrl": "https://picsum.photos/seed/q21b/600/600",
+      "imageHint": "loose natural waves"
+    },
+    {
+      "id": "q21-c",
+      "description": "Straight black hair with bangs",
+      "imageUrl": "https://picsum.photos/seed/q21c/600/600",
+      "imageHint": "black hair bangs"
+    },
+    {
+      "id": "q21-d",
+      "description": "Elegant sleek bun",
+      "imageUrl": "https://picsum.photos/seed/q21d/600/600",
+      "imageHint": "elegant sleek bun"
+    },
+    {
+      "id": "q23-a",
+      "description": "Lavender fields",
+      "imageUrl": "https://picsum.photos/seed/q23a/1200/800",
+      "imageHint": "lavender fields purple"
+    },
+    {
+      "id": "q23-b",
+      "description": "Snowy mountains",
+      "imageUrl": "https://picsum.photos/seed/q23b/1200/800",
+      "imageHint": "snowy mountains peaks"
+    },
+    {
+      "id": "q23-c",
+      "description": "Ancient castle",
+      "imageUrl": "https://picsum.photos/seed/q23c/1200/800",
+      "imageHint": "ancient stone castle"
+    },
+    {
+      "id": "q23-d",
+      "description": "Crystal blue beach",
+      "imageUrl": "https://picsum.photos/seed/q23d/1200/800",
+      "imageHint": "crystal blue beach"
+    },
+    {
+      "id": "q25-a",
+      "description": "Pearl ribbon necklace",
+      "imageUrl": "https://picsum.photos/seed/q25a/600/600",
+      "imageHint": "pearl ribbon necklace"
+    },
+    {
+      "id": "q25-b",
+      "description": "Pressed flower pendant",
+      "imageUrl": "https://picsum.photos/seed/q25b/600/600",
+      "imageHint": "pressed flower necklace"
+    },
+    {
+      "id": "q25-c",
+      "description": "Crescent moon pendant",
+      "imageUrl": "https://picsum.photos/seed/q25c/600/600",
+      "imageHint": "crescent moon necklace"
+    },
+    {
+      "id": "q25-d",
+      "description": "Gold minimalist necklace",
+      "imageUrl": "https://picsum.photos/seed/q25d/600/600",
+      "imageHint": "gold minimal necklace"
+    },
+    {
+      "id": "q27-a",
+      "description": "Pastel stationery and flowers",
+      "imageUrl": "https://picsum.photos/seed/q27a/800/600",
+      "imageHint": "pastel desk flowers"
+    },
+    {
+      "id": "q27-b",
+      "description": "Wooden desk with plants",
+      "imageUrl": "https://picsum.photos/seed/q27b/800/600",
+      "imageHint": "wooden desk plants"
+    },
+    {
+      "id": "q27-c",
+      "description": "Vintage books and candles",
+      "imageUrl": "https://picsum.photos/seed/q27c/800/600",
+      "imageHint": "vintage desk books"
+    },
+    {
+      "id": "q27-d",
+      "description": "Minimal beige workspace",
+      "imageUrl": "https://picsum.photos/seed/q27d/800/600",
+      "imageHint": "minimal beige desk"
+    },
+    {
+      "id": "q29-a",
+      "description": "Ribbon bows",
+      "imageUrl": "https://picsum.photos/seed/q29a/600/600",
+      "imageHint": "ribbon bow earrings"
+    },
+    {
+      "id": "q29-b",
+      "description": "Daisy flowers",
+      "imageUrl": "https://picsum.photos/seed/q29b/600/600",
+      "imageHint": "daisy flower earrings"
+    },
+    {
+      "id": "q29-c",
+      "description": "Black crystal drops",
+      "imageUrl": "https://picsum.photos/seed/q29c/600/600",
+      "imageHint": "black crystal earrings"
+    },
+    {
+      "id": "q29-d",
+      "description": "Gold hoops",
+      "imageUrl": "https://picsum.photos/seed/q29d/600/600",
+      "imageHint": "gold hoop earrings"
+    },
+    {
+      "id": "q31-a",
+      "description": "White bunny",
+      "imageUrl": "https://picsum.photos/seed/q31a/600/600",
+      "imageHint": "white bunny pet"
+    },
+    {
+      "id": "q31-b",
+      "description": "Fox",
+      "imageUrl": "https://picsum.photos/seed/q31b/600/600",
+      "imageHint": "fox animal pet"
+    },
+    {
+      "id": "q31-c",
+      "description": "Black raven",
+      "imageUrl": "https://picsum.photos/seed/q31c/600/600",
+      "imageHint": "black raven bird"
+    },
+    {
+      "id": "q31-d",
+      "description": "Dolphin",
+      "imageUrl": "https://picsum.photos/seed/q31d/600/600",
+      "imageHint": "dolphin ocean sea"
+    },
+    {
+      "id": "q33-a",
+      "description": "Pink bows and lace",
+      "imageUrl": "https://picsum.photos/seed/q33a/800/1200",
+      "imageHint": "pink bow wallpaper"
+    },
+    {
+      "id": "q33-b",
+      "description": "Forest leaves",
+      "imageUrl": "https://picsum.photos/seed/q33b/800/1200",
+      "imageHint": "forest leaves wallpaper"
+    },
+    {
+      "id": "q33-c",
+      "description": "Moon and stars",
+      "imageUrl": "https://picsum.photos/seed/q33c/800/1200",
+      "imageHint": "moon stars wallpaper"
+    },
+    {
+      "id": "q33-d",
+      "description": "Marble and gold",
+      "imageUrl": "https://picsum.photos/seed/q33d/800/1200",
+      "imageHint": "marble gold wallpaper"
+    }
+  ]
 }
