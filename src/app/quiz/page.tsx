@@ -8,9 +8,9 @@ import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { GlassContainer } from "@/components/GlassContainer";
 import { Sparkles } from "@/components/Sparkles";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-import { AestheticCategory } from "@/lib/types";
+import { ArrowLeft, Check, Sparkle } from "lucide-react";
 import Image from "next/image";
+import { cn } from "@/lib/utils";
 
 export default function QuizPage() {
   const router = useRouter();
@@ -33,7 +33,7 @@ export default function QuizPage() {
       setTimeout(() => {
         setCurrentStep(currentStep + 1);
         setIsTransitioning(false);
-      }, 400);
+      }, 500);
     }
   };
 
@@ -62,46 +62,58 @@ export default function QuizPage() {
   const isQuestionAnswered = answers[currentQuestion.id] !== undefined;
 
   return (
-    <main className="min-h-screen py-10 md:py-20 px-4 md:px-6 relative overflow-hidden flex flex-col items-center">
+    <main className="min-h-screen py-10 md:py-20 px-4 md:px-6 relative overflow-hidden flex flex-col items-center bg-background/50">
       <Sparkles />
       
-      <div className="max-w-4xl w-full z-10 flex flex-col h-full">
+      <div className="max-w-5xl w-full z-10 flex flex-col h-full">
         {/* Navigation & Progress */}
-        <div className="mb-10 w-full">
-          <div className="flex justify-between items-center mb-6">
+        <div className="mb-12 w-full">
+          <div className="flex justify-between items-center mb-8">
             <Button 
               variant="ghost" 
               onClick={() => currentStep > 0 && setCurrentStep(currentStep - 1)}
               disabled={currentStep === 0 || isTransitioning}
-              className="rounded-full glass"
+              className="rounded-full glass h-12 px-6 hover:bg-white/20 transition-all"
             >
-              <ArrowLeft className="mr-2 h-4 w-4" /> Back
+              <ArrowLeft className="mr-2 h-5 w-5" /> Previous
             </Button>
             
-            <div className="text-center hidden sm:block">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground mb-1">
-                Question {currentStep + 1} of {totalSteps}
-              </p>
+            <div className="text-center">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border-primary/20 mb-1">
+                <Sparkle className="w-3 h-3 text-primary animate-spin-slow" />
+                <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">
+                  Sequence {currentStep + 1} of {totalSteps}
+                </span>
+              </div>
             </div>
 
-            <div className="w-10" /> {/* Spacer */}
+            <div className="w-24" /> {/* Spacer */}
           </div>
           
-          <div className="w-full h-1.5 bg-muted/30 rounded-full overflow-hidden glass border-none">
+          <div className="w-full h-2 bg-muted/20 rounded-full overflow-hidden glass border-none p-[2px]">
             <div 
-              className="h-full bg-gradient-to-r from-primary via-secondary to-accent transition-all duration-700 ease-out" 
+              className="h-full bg-gradient-to-r from-primary via-secondary to-accent rounded-full transition-all duration-1000 ease-in-out" 
               style={{ width: `${progress}%` }} 
             />
           </div>
         </div>
 
         {/* Question Area */}
-        <div className={`flex-1 transition-all duration-500 ${isTransitioning ? 'opacity-0 scale-95 translate-y-4' : 'opacity-100 scale-100 translate-y-0'}`}>
-          <h2 className="font-headline text-3xl md:text-5xl font-bold mb-12 text-center leading-tight">
-            {currentQuestion.text}
-          </h2>
+        <div className={cn(
+          "flex-1 transition-all duration-700 ease-in-out",
+          isTransitioning ? "opacity-0 translate-y-8 scale-95 blur-sm" : "opacity-100 translate-y-0 scale-100 blur-0"
+        )}>
+          <div className="text-center mb-16 max-w-3xl mx-auto">
+            <h2 className="font-headline text-4xl md:text-6xl font-bold mb-4 leading-tight tracking-tight">
+              {currentQuestion.text}
+            </h2>
+            <div className="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full opacity-50" />
+          </div>
 
-          <div className={`grid gap-4 md:gap-6 ${currentQuestion.type === 'image' ? 'grid-cols-2' : 'grid-cols-1 md:grid-cols-2'}`}>
+          <div className={cn(
+            "grid gap-6 md:gap-8 max-w-5xl mx-auto",
+            currentQuestion.type === 'image' ? "grid-cols-2 md:grid-cols-2 lg:grid-cols-4" : "grid-cols-1 md:grid-cols-2"
+          )}>
             {currentQuestion.options.map((option, index) => {
               const isSelected = answers[currentQuestion.id] === index;
               
@@ -110,28 +122,35 @@ export default function QuizPage() {
                   <button
                     key={index}
                     onClick={() => handleSelectOption(index)}
-                    className={`
-                      group relative aspect-square rounded-[2rem] overflow-hidden transition-all duration-500 hover:scale-[1.02] active:scale-95
-                      ${isSelected ? 'ring-8 ring-primary/40' : 'glass border-white/20'}
-                    `}
+                    className={cn(
+                      "group relative aspect-[3/4] rounded-[2.5rem] overflow-hidden transition-all duration-500 hover:scale-[1.03] active:scale-95 shadow-xl",
+                      isSelected ? "ring-4 ring-primary ring-offset-4 ring-offset-background" : "glass border-white/20"
+                    )}
                   >
                     <Image 
                       src={option.imageUrl} 
                       alt={option.text}
                       fill
-                      className={`object-cover transition-transform duration-700 group-hover:scale-110 ${isSelected ? 'opacity-90' : 'opacity-100'}`}
+                      className={cn(
+                        "object-cover transition-all duration-1000 group-hover:scale-110",
+                        isSelected ? "scale-110 brightness-75" : "brightness-90"
+                      )}
                       data-ai-hint={option.imageHint}
                     />
-                    <div className={`absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors`} />
+                    <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80" />
+                    
                     {isSelected && (
                       <div className="absolute inset-0 flex items-center justify-center bg-primary/20 backdrop-blur-[2px]">
-                        <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-2xl scale-125 transition-transform">
-                          <Check className="text-primary w-6 h-6 stroke-[3]" />
+                        <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-2xl scale-110 transition-transform">
+                          <Check className="text-primary w-8 h-8 stroke-[4]" />
                         </div>
                       </div>
                     )}
-                    <div className="absolute bottom-6 left-6 right-6">
-                      <span className="text-white text-lg font-bold drop-shadow-lg">{option.text}</span>
+                    
+                    <div className="absolute bottom-8 left-8 right-8">
+                      <span className="text-white text-xl font-bold leading-tight drop-shadow-md block transform group-hover:-translate-y-2 transition-transform">
+                        {option.text}
+                      </span>
                     </div>
                   </button>
                 );
@@ -141,38 +160,42 @@ export default function QuizPage() {
                 <button
                   key={index}
                   onClick={() => handleSelectOption(index)}
-                  className={`
-                    w-full text-left p-8 md:p-10 rounded-[2.5rem] transition-all duration-300 group relative glass
-                    ${isSelected 
-                      ? 'bg-primary/20 border-primary shadow-[0_0_30px_rgba(var(--primary),0.2)]' 
-                      : 'hover:bg-white/10 hover:border-white/40'
-                    }
-                  `}
+                  className={cn(
+                    "w-full text-left p-10 rounded-[3rem] transition-all duration-500 group relative glass overflow-hidden border-white/30",
+                    isSelected 
+                      ? "bg-primary/20 border-primary shadow-[0_0_50px_rgba(var(--primary),0.3)] scale-[1.02]" 
+                      : "hover:bg-white/20 hover:scale-[1.01]"
+                  )}
                 >
-                  <div className="flex justify-between items-center gap-4">
-                    <span className="text-xl md:text-2xl font-medium leading-relaxed">{option.text}</span>
-                    <div className={`
-                      w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300
-                      ${isSelected ? 'bg-primary scale-110' : 'bg-white/10 group-hover:bg-white/20'}
-                    `}>
+                  <div className="flex justify-between items-center gap-6 relative z-10">
+                    <span className="text-xl md:text-2xl font-bold leading-snug pr-8">{option.text}</span>
+                    <div className={cn(
+                      "w-14 h-14 rounded-full flex items-center justify-center transition-all duration-500 shadow-lg",
+                      isSelected ? "bg-primary scale-110 rotate-0" : "bg-white/10 group-hover:bg-white/30 rotate-12"
+                    )}>
                       {isSelected ? (
-                        <Check className="text-white w-6 h-6 stroke-[3]" />
+                        <Check className="text-white w-8 h-8 stroke-[4]" />
                       ) : (
-                        <div className="w-2 h-2 rounded-full bg-white/40" />
+                        <Sparkle className="text-white/40 w-6 h-6" />
                       )}
                     </div>
                   </div>
+                  {/* Decorative element */}
+                  <div className={cn(
+                    "absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-primary/10 to-transparent rounded-full -mr-16 -mt-16 transition-all duration-500",
+                    isSelected ? "opacity-100 scale-150" : "opacity-0 scale-50"
+                  )} />
                 </button>
               );
             })}
           </div>
 
           {isLastStep && isQuestionAnswered && (
-            <div className="mt-20 text-center animate-in fade-in slide-in-from-bottom-10 duration-1000">
+            <div className="mt-24 text-center animate-in fade-in slide-in-from-bottom-12 duration-1000">
               <Button 
                 size="lg" 
                 onClick={calculateFinalScores}
-                className="h-20 px-16 rounded-full text-2xl shadow-2xl hover:scale-105 transition-all bg-gradient-to-r from-primary via-secondary to-accent border-none text-white font-bold"
+                className="h-24 px-20 rounded-full text-3xl shadow-[0_20px_60px_-15px_rgba(var(--primary),0.5)] hover:scale-105 active:scale-95 transition-all bg-gradient-to-r from-primary via-secondary to-accent border-none text-white font-black"
               >
                 Reveal My Aesthetic DNA
               </Button>
@@ -181,8 +204,8 @@ export default function QuizPage() {
         </div>
       </div>
 
-      <div className="fixed bottom-10 left-1/2 -translate-x-1/2 opacity-20 text-[10px] font-bold uppercase tracking-[0.5em] hidden md:block">
-        Crafted by Aesthetic DNA
+      <div className="fixed bottom-10 left-1/2 -translate-x-1/2 opacity-20 text-[10px] font-black uppercase tracking-[0.8em] hidden md:block">
+        Sequence Analysis in Progress
       </div>
     </main>
   );

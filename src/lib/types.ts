@@ -1,26 +1,40 @@
 
 export type AestheticCategory = 
-  | 'Cottagecore' | 'Dark Academia' | 'Light Academia' | 'Cyberpunk' 
-  | 'Vaporwave' | 'Old Money' | 'Minimalist' | 'Maximalist' 
-  | 'Gorpcore' | 'Streetwear' | 'Coquette' | 'Balletcore' 
-  | 'Indie Sleaze' | 'Grunge' | 'Goth' | 'Pastel Goth' 
-  | 'Y2K' | 'Barbiecore' | 'Royalcore' | 'Steampunk' 
-  | 'Normcore' | 'Art Hoe' | 'Baddie' | 'Soft Girl' 
-  | 'Indie' | 'Boho' | 'Vintage' | 'Retro' 
-  | 'Glitchcore' | 'Dreamcore' | 'Weirdcore' | 'Kidcore' 
-  | 'Spacecore' | 'Ocean-core' | 'Coastal Grandmother' | 'Twee' 
-  | 'Dark Romanticism' | 'Ethereal' | 'Angelcore' | 'Devilcore' 
-  | 'Bloomcore' | 'Mid-Century Modern' | 'Quiet Luxury' | 'Mob Wife' 
-  | 'Darkest Before Dawn';
+  | 'Coquette' | 'Soft Girl' | 'Balletcore' | 'Fairycore' | 'Princesscore' | 'Angelcore' 
+  | 'Lovecore' | 'Dollcore' | 'Cottagecore' | 'Goblincore' | 'Forestcore' | 'Naturecore' 
+  | 'Froggycore' | 'Bloomcore' | 'Oceancore' | 'Mermaidcore' | 'Dark Academia' 
+  | 'Light Academia' | 'Gothic' | 'Romantic Goth' | 'Witchcore' | 'Vampirecore' 
+  | 'Grunge' | 'Crowcore' | 'Old Money' | 'Vintage' | 'Victorian' | 'Regencycore' 
+  | 'Royalcore' | 'Grandmacore' | 'Clean Girl' | 'Vanilla Girl' | 'Baddie' | 'E-Girl' 
+  | 'Scene' | 'Emo' | 'Y2K' | 'McBling' | 'Dreamcore' | 'Weirdcore' | 'Spacecore' 
+  | 'Celestialcore' | 'Mooncore' | 'Stargazercore' | 'Fairy Grunge';
 
 export interface AestheticDetail {
   id: string;
   name: AestheticCategory;
   description: string;
-  colors: string[];
-  hobbies: string[];
+  // Detail Sections
+  overview: string;
+  personality: string;
+  colorPalette: string[];
   fashion: string[];
-  icon: string;
+  accessories: string[];
+  hairstyles: string[];
+  makeup: string[];
+  roomDecor: string[];
+  music: string[];
+  books: string[];
+  moviesTv: string[];
+  anime: string[];
+  games: string[];
+  dreamVacation: string;
+  hobbies: string[];
+  flowers: string[];
+  drinks: string[];
+  desserts: string[];
+  favoriteSeason: string;
+  favoriteWeather: string;
+  quote: string;
 }
 
 export interface QuizQuestion {
