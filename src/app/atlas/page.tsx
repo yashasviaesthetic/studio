@@ -41,7 +41,7 @@ export default function AtlasPage() {
             The Aesthetic Atlas
           </h1>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            A comprehensive explorer of the 45 distinct aesthetics that shape our modern cultural identity.
+            A comprehensive explorer of the 50 distinct aesthetics that shape our modern cultural identity.
           </p>
         </header>
 

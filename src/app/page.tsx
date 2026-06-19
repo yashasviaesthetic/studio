@@ -31,7 +31,7 @@ export default function Home() {
       <section className="relative pt-32 pb-20 px-6 max-w-7xl mx-auto text-center z-10">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8 animate-bounce">
           <Sparkle className="w-4 h-4 text-secondary" />
-          <span className="text-sm font-medium">Over 45 Aesthetics to Discover</span>
+          <span className="text-sm font-medium">50 Unique Aesthetics to Discover</span>
         </div>
         
         <h1 className="font-headline text-5xl md:text-8xl font-bold mb-6 tracking-tight leading-tight">
@@ -67,7 +67,7 @@ export default function Home() {
             </div>
             <h3 className="font-headline text-2xl font-bold mb-4">Precision Scoring</h3>
             <p className="text-muted-foreground leading-relaxed">
-              Our dynamic engine maps your answers across 45 categories to find your perfect matches.
+              Our dynamic engine maps your answers across 50 categories to find your perfect matches.
             </p>
           </GlassContainer>
 

@@ -86,7 +86,7 @@ export default function ResultsPage() {
             Your Aesthetic DNA
           </h1>
           <p className="text-muted-foreground text-xl max-w-2xl mx-auto">
-            A precise synthesis across 45 cultural archetypes, normalized for your unique profile.
+            A precise synthesis across 50 cultural archetypes, normalized for your unique profile.
           </p>
         </header>
 
