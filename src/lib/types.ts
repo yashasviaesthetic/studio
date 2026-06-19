@@ -7,7 +7,8 @@ export type AestheticCategory =
   | 'Grunge' | 'Crowcore' | 'Old Money' | 'Vintage' | 'Victorian' | 'Regencycore' 
   | 'Royalcore' | 'Grandmacore' | 'Clean Girl' | 'Vanilla Girl' | 'Baddie' | 'E-Girl' 
   | 'Scene' | 'Emo' | 'Y2K' | 'McBling' | 'Dreamcore' | 'Weirdcore' | 'Spacecore' 
-  | 'Celestialcore' | 'Mooncore' | 'Stargazercore' | 'Fairy Grunge';
+  | 'Celestialcore' | 'Mooncore' | 'Stargazercore' | 'Fairy Grunge'
+  | 'Cybercore' | 'Twee' | 'Mob Wife' | 'Gorpcore' | 'Steampunk';
 
 export interface AestheticDetail {
   id: string;

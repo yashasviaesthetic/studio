@@ -116,7 +116,8 @@ export const AESTHETICS: AestheticDetail[] = [
   'Light Academia', 'Gothic', 'Romantic Goth', 'Witchcore', 'Vampirecore', 'Grunge', 'Crowcore',
   'Old Money', 'Vintage', 'Victorian', 'Regencycore', 'Royalcore', 'Grandmacore', 'Vanilla Girl',
   'Baddie', 'E-Girl', 'Scene', 'Emo', 'Y2K', 'McBling', 'Dreamcore', 'Weirdcore', 'Spacecore',
-  'Celestialcore', 'Mooncore', 'Stargazercore', 'Fairy Grunge'
+  'Celestialcore', 'Mooncore', 'Stargazercore', 'Fairy Grunge',
+  'Cybercore', 'Twee', 'Mob Wife', 'Gorpcore', 'Steampunk'
 ].map(name => ({
   id: name.toLowerCase().replace(/ /g, '-').replace(/[^a-z0-9-]/g, ''),
   name: name as any,
