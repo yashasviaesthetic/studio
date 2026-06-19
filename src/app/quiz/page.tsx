@@ -24,13 +24,39 @@ const ANALYZING_MESSAGES = [
 /**
  * Fisher-Yates Shuffle Algorithm for better randomization
  */
-function shuffleQuestions(array: QuizQuestion[]) {
+function shuffleQuestions<T>(array: T[]): T[] {
   const shuffled = [...array];
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
   return shuffled;
+}
+
+/**
+ * Selects exactly one question from each category to ensure perfect balance
+ */
+function getBalancedQuestions(allQuestions: QuizQuestion[]): QuizQuestion[] {
+  // Group questions by category
+  const grouped: Record<string, QuizQuestion[]> = {};
+  allQuestions.forEach(q => {
+    if (!grouped[q.category]) grouped[q.category] = [];
+    grouped[q.category].push(q);
+  });
+
+  // Pick one random question from each category
+  const categories = Object.keys(grouped);
+  const selected: QuizQuestion[] = [];
+  
+  categories.forEach(cat => {
+    const pool = grouped[cat];
+    const randomIndex = Math.floor(Math.random() * pool.length);
+    selected.push(pool[randomIndex]);
+  });
+
+  // If we have more than 20 categories, shuffle and take 20.
+  // If we have exactly 20, just shuffle.
+  return shuffleQuestions(selected).slice(0, 20);
 }
 
 export default function QuizPage() {
@@ -44,10 +70,10 @@ export default function QuizPage() {
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isTransitioning, setIsTransitioning] = useState(false);
 
-  // Randomize 20 truly unique questions from the total pool
+  // Initialize randomized balanced questions
   useEffect(() => {
-    const shuffled = shuffleQuestions(QUIZ_QUESTIONS);
-    setSessionQuestions(shuffled.slice(0, 20));
+    const balanced = getBalancedQuestions(QUIZ_QUESTIONS);
+    setSessionQuestions(balanced);
   }, []);
 
   // Handle Analyzing Sequence
@@ -211,7 +237,12 @@ export default function QuizPage() {
           </div>
           
           <div className="w-full space-y-2">
-            <Progress value={progress} className="h-2 glass border-none overflow-hidden" />
+            <div className="h-2 w-full glass border-none overflow-hidden rounded-full">
+               <div 
+                 className="h-full bg-primary transition-all duration-500 ease-out" 
+                 style={{ width: `${progress}%` }} 
+               />
+            </div>
             <div className="flex justify-between text-[10px] font-bold text-muted-foreground uppercase tracking-widest px-1">
               <span>Identity Mapping</span>
               <span>{Math.round(progress)}% Complete</span>
