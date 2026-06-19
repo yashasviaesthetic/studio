@@ -194,6 +194,7 @@ export default function QuizPage() {
                       src={option.imageUrl} 
                       alt={option.text}
                       fill
+                      data-ai-hint={option.imageHint}
                       className={cn(
                         "object-cover transition-all duration-1000 group-hover:scale-110",
                         isSelected ? "scale-110 brightness-75" : "brightness-90"
