@@ -6,20 +6,35 @@ import { useRouter } from "next/navigation";
 import { QUIZ_QUESTIONS } from "@/lib/data/quiz";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
-import { GlassContainer } from "@/components/GlassContainer";
 import { Sparkles } from "@/components/Sparkles";
 import { ArrowLeft, Check, Sparkle } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { QuizQuestion } from "@/lib/types";
 
 export default function QuizPage() {
   const router = useRouter();
+  const [sessionQuestions, setSessionQuestions] = useState<QuizQuestion[]>([]);
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isTransitioning, setIsTransitioning] = useState(false);
 
-  const currentQuestion = QUIZ_QUESTIONS[currentStep];
-  const totalSteps = QUIZ_QUESTIONS.length;
+  // Randomize 30 questions on mount
+  useEffect(() => {
+    const shuffled = [...QUIZ_QUESTIONS].sort(() => 0.5 - Math.random());
+    setSessionQuestions(shuffled.slice(0, 30));
+  }, []);
+
+  if (sessionQuestions.length === 0) {
+    return (
+      <div className="min-h-screen flex items-center justify-center glass">
+        <Sparkle className="w-10 h-10 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  const currentQuestion = sessionQuestions[currentStep];
+  const totalSteps = sessionQuestions.length;
   const progress = ((currentStep + 1) / totalSteps) * 100;
 
   const handleSelectOption = (optionIndex: number) => {
@@ -33,7 +48,7 @@ export default function QuizPage() {
       setTimeout(() => {
         setCurrentStep(currentStep + 1);
         setIsTransitioning(false);
-      }, 500);
+      }, 400);
     }
   };
 
@@ -87,12 +102,12 @@ export default function QuizPage() {
               </div>
             </div>
 
-            <div className="w-24" /> {/* Spacer */}
+            <div className="w-24" />
           </div>
           
           <div className="w-full h-2 bg-muted/20 rounded-full overflow-hidden glass border-none p-[2px]">
             <div 
-              className="h-full bg-gradient-to-r from-primary via-secondary to-accent rounded-full transition-all duration-1000 ease-in-out" 
+              className="h-full bg-gradient-to-r from-primary via-secondary to-accent rounded-full transition-all duration-700 ease-in-out" 
               style={{ width: `${progress}%` }} 
             />
           </div>
@@ -100,11 +115,11 @@ export default function QuizPage() {
 
         {/* Question Area */}
         <div className={cn(
-          "flex-1 transition-all duration-700 ease-in-out",
+          "flex-1 transition-all duration-500 ease-in-out",
           isTransitioning ? "opacity-0 translate-y-8 scale-95 blur-sm" : "opacity-100 translate-y-0 scale-100 blur-0"
         )}>
           <div className="text-center mb-16 max-w-3xl mx-auto">
-            <h2 className="font-headline text-4xl md:text-6xl font-bold mb-4 leading-tight tracking-tight">
+            <h2 className="font-headline text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight tracking-tight">
               {currentQuestion.text}
             </h2>
             <div className="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full opacity-50" />
@@ -123,7 +138,7 @@ export default function QuizPage() {
                     key={index}
                     onClick={() => handleSelectOption(index)}
                     className={cn(
-                      "group relative aspect-[3/4] rounded-[2.5rem] overflow-hidden transition-all duration-500 hover:scale-[1.03] active:scale-95 shadow-xl",
+                      "group relative aspect-[3/4] rounded-[2rem] md:rounded-[2.5rem] overflow-hidden transition-all duration-500 hover:scale-[1.03] active:scale-95 shadow-xl",
                       isSelected ? "ring-4 ring-primary ring-offset-4 ring-offset-background" : "glass border-white/20"
                     )}
                   >
@@ -135,20 +150,19 @@ export default function QuizPage() {
                         "object-cover transition-all duration-1000 group-hover:scale-110",
                         isSelected ? "scale-110 brightness-75" : "brightness-90"
                       )}
-                      data-ai-hint={option.imageHint}
                     />
                     <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80" />
                     
                     {isSelected && (
                       <div className="absolute inset-0 flex items-center justify-center bg-primary/20 backdrop-blur-[2px]">
-                        <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-2xl scale-110 transition-transform">
-                          <Check className="text-primary w-8 h-8 stroke-[4]" />
+                        <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-2xl scale-110 transition-transform">
+                          <Check className="text-primary w-6 h-6 stroke-[4]" />
                         </div>
                       </div>
                     )}
                     
-                    <div className="absolute bottom-8 left-8 right-8">
-                      <span className="text-white text-xl font-bold leading-tight drop-shadow-md block transform group-hover:-translate-y-2 transition-transform">
+                    <div className="absolute bottom-6 left-6 right-6">
+                      <span className="text-white text-lg font-bold leading-tight drop-shadow-md block transform group-hover:-translate-y-1 transition-transform">
                         {option.text}
                       </span>
                     </div>
@@ -161,7 +175,7 @@ export default function QuizPage() {
                   key={index}
                   onClick={() => handleSelectOption(index)}
                   className={cn(
-                    "w-full text-left p-10 rounded-[3rem] transition-all duration-500 group relative glass overflow-hidden border-white/30",
+                    "w-full text-left p-8 md:p-10 rounded-[2.5rem] md:rounded-[3rem] transition-all duration-500 group relative glass overflow-hidden border-white/30",
                     isSelected 
                       ? "bg-primary/20 border-primary shadow-[0_0_50px_rgba(var(--primary),0.3)] scale-[1.02]" 
                       : "hover:bg-white/20 hover:scale-[1.01]"
@@ -170,21 +184,16 @@ export default function QuizPage() {
                   <div className="flex justify-between items-center gap-6 relative z-10">
                     <span className="text-xl md:text-2xl font-bold leading-snug pr-8">{option.text}</span>
                     <div className={cn(
-                      "w-14 h-14 rounded-full flex items-center justify-center transition-all duration-500 shadow-lg",
+                      "w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center transition-all duration-500 shadow-lg",
                       isSelected ? "bg-primary scale-110 rotate-0" : "bg-white/10 group-hover:bg-white/30 rotate-12"
                     )}>
                       {isSelected ? (
-                        <Check className="text-white w-8 h-8 stroke-[4]" />
+                        <Check className="text-white w-6 h-6 md:w-8 md:h-8 stroke-[4]" />
                       ) : (
-                        <Sparkle className="text-white/40 w-6 h-6" />
+                        <Sparkle className="text-white/40 w-5 h-5 md:w-6 md:h-6" />
                       )}
                     </div>
                   </div>
-                  {/* Decorative element */}
-                  <div className={cn(
-                    "absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-primary/10 to-transparent rounded-full -mr-16 -mt-16 transition-all duration-500",
-                    isSelected ? "opacity-100 scale-150" : "opacity-0 scale-50"
-                  )} />
                 </button>
               );
             })}
@@ -195,17 +204,13 @@ export default function QuizPage() {
               <Button 
                 size="lg" 
                 onClick={calculateFinalScores}
-                className="h-24 px-20 rounded-full text-3xl shadow-[0_20px_60px_-15px_rgba(var(--primary),0.5)] hover:scale-105 active:scale-95 transition-all bg-gradient-to-r from-primary via-secondary to-accent border-none text-white font-black"
+                className="h-20 md:h-24 px-12 md:px-20 rounded-full text-2xl md:text-3xl shadow-[0_20px_60px_-15px_rgba(var(--primary),0.5)] hover:scale-105 active:scale-95 transition-all bg-gradient-to-r from-primary via-secondary to-accent border-none text-white font-black"
               >
                 Reveal My Aesthetic DNA
               </Button>
             </div>
           )}
         </div>
-      </div>
-
-      <div className="fixed bottom-10 left-1/2 -translate-x-1/2 opacity-20 text-[10px] font-black uppercase tracking-[0.8em] hidden md:block">
-        Sequence Analysis in Progress
       </div>
     </main>
   );
