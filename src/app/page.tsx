@@ -1,8 +1,6 @@
-
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sparkles } from '@/components/Sparkles';
-import { ThemeToggle } from '@/components/ThemeToggle';
 import { Sparkle, Fingerprint, Map, Heart } from 'lucide-react';
 import { GlassContainer } from '@/components/GlassContainer';
 
@@ -11,22 +9,6 @@ export default function Home() {
     <main className="relative min-h-screen overflow-hidden">
       <Sparkles />
       
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 px-6 py-6 flex justify-between items-center">
-        <div className="flex items-center gap-2 group cursor-default">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-secondary flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-            <Sparkle className="text-white w-6 h-6" />
-          </div>
-          <span className="font-headline text-2xl font-bold tracking-tight text-gradient">Aesthetic DNA</span>
-        </div>
-        <div className="flex items-center gap-4">
-          <ThemeToggle />
-          <Link href="/atlas">
-            <Button variant="ghost" className="rounded-full glass hidden md:flex">Atlas</Button>
-          </Link>
-        </div>
-      </nav>
-
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 px-6 max-w-7xl mx-auto text-center z-10">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8 animate-bounce">
