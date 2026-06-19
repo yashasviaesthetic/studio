@@ -1,6 +1,31 @@
 
 import { AestheticDetail } from '../types';
 
+const THEME_PALETTES = {
+  soft: ['#FFB7C5', '#FADADD', '#FFF5F5', '#E6E6FA', '#FFFFFF'],
+  nature: ['#7D9465', '#A3B18A', '#588157', '#DAD7CD', '#344E41'],
+  dark: ['#1A1A1A', '#2C3E50', '#4B0082', '#000000', '#2F4F4F'],
+  luxury: ['#C5A059', '#E5E4E2', '#FFFFFF', '#D4AF37', '#111111'],
+  vibrant: ['#FF007F', '#00FFFF', '#FFD700', '#8A2BE2', '#00FF00'],
+  vintage: ['#8B4513', '#D2B48C', '#F5DEB3', '#A0522D', '#DEB887'],
+};
+
+const AESTHETIC_THEMES: Record<string, keyof typeof THEME_PALETTES> = {
+  'coquette': 'soft', 'soft-girl': 'soft', 'balletcore': 'soft', 'fairycore': 'nature',
+  'princesscore': 'soft', 'angelcore': 'soft', 'lovecore': 'soft', 'dollcore': 'soft',
+  'cottagecore': 'nature', 'goblincore': 'nature', 'forestcore': 'nature', 'naturecore': 'nature',
+  'froggycore': 'nature', 'bloomcore': 'nature', 'oceancore': 'nature', 'mermaidcore': 'soft',
+  'dark-academia': 'dark', 'light-academia': 'vintage', 'gothic': 'dark', 'romantic-goth': 'dark',
+  'witchcore': 'dark', 'vampirecore': 'dark', 'grunge': 'dark', 'crowcore': 'dark',
+  'old-money': 'luxury', 'vintage': 'vintage', 'victorian': 'vintage', 'regencycore': 'luxury',
+  'royalcore': 'luxury', 'grandmacore': 'vintage', 'clean-girl': 'luxury', 'vanilla-girl': 'soft',
+  'baddie': 'vibrant', 'e-girl': 'vibrant', 'scene': 'vibrant', 'emo': 'dark',
+  'y2k': 'vibrant', 'mcbling': 'vibrant', 'dreamcore': 'soft', 'weirdcore': 'dark',
+  'spacecore': 'dark', 'celestialcore': 'dark', 'mooncore': 'dark', 'stargazercore': 'dark',
+  'fairy-grunge': 'nature', 'cybercore': 'vibrant', 'twee': 'vintage', 'mob-wife': 'luxury',
+  'gorpcore': 'nature', 'steampunk': 'vintage'
+};
+
 export const AESTHETICS: AestheticDetail[] = [
   {
     id: 'coquette',
@@ -8,7 +33,7 @@ export const AESTHETICS: AestheticDetail[] = [
     description: 'Hyper-feminine, dainty, and flirtatious with a touch of vintage nostalgia.',
     overview: 'The Coquette aesthetic is centered around a delicate, flirtatious, and hyper-feminine style.',
     personality: 'Soft-spoken, romantic, playful, and observant.',
-    colorPalette: ['#FFB7C5', '#FFFFFF', '#F5F5F5', '#E6E6FA'],
+    colorPalette: THEME_PALETTES.soft,
     fashion: ['Lace slips', 'Pleated skirts', 'Pointelle knits', 'Mary Janes'],
     accessories: ['Hair bows', 'Pearl necklaces', 'Heart-shaped sunglasses', 'Silk ribbons'],
     hairstyles: ['Soft curls', 'Half-up bows', 'Claw clips with ribbons'],
@@ -35,7 +60,7 @@ export const AESTHETICS: AestheticDetail[] = [
     description: 'A romanticized interpretation of rural life and harmony with nature.',
     overview: 'Cottagecore celebrates the simple life, traditional skills, and the beauty of the outdoors.',
     personality: 'Gentle, nurturing, creative, and peaceful.',
-    colorPalette: ['#7D9465', '#F5F5DC', '#D2B48C', '#E2725B'],
+    colorPalette: THEME_PALETTES.nature,
     fashion: ['Flowy linen dresses', 'Overalls', 'Knitted vests', 'Straw hats'],
     accessories: ['Basket bags', 'Floral scarves', 'Wooden jewelry'],
     hairstyles: ['Milkmaid braids', 'Loose waves with wildflowers'],
@@ -62,7 +87,7 @@ export const AESTHETICS: AestheticDetail[] = [
     description: 'A focus on higher education, writing, classical literature, and the pursuit of knowledge.',
     overview: 'Dark Academia finds beauty in the scholarly, the ancient, and the melancholic.',
     personality: 'Studious, introverted, curious, and existential.',
-    colorPalette: ['#2F2F2F', '#5D4037', '#1A237E', '#4B3621'],
+    colorPalette: THEME_PALETTES.dark,
     fashion: ['Turtlenecks', 'Tweed blazers', 'Plaid trousers', 'Wool coats'],
     accessories: ['Leather satchels', 'Vintage watches', 'Round glasses'],
     hairstyles: ['Messy buns', 'Classic side parts', 'Sleek bobs'],
@@ -89,7 +114,7 @@ export const AESTHETICS: AestheticDetail[] = [
     description: 'Minimalist, fresh-faced, and organized with an emphasis on wellness.',
     overview: 'The Clean Girl aesthetic is about looking "effortlessly" put together and healthy.',
     personality: 'Disciplined, ambitious, poised, and efficient.',
-    colorPalette: ['#FFFFFF', '#F5F5F5', '#E5E5E5', '#A3A3A3'],
+    colorPalette: THEME_PALETTES.luxury,
     fashion: ['Oversized blazers', 'Matching lounge sets', 'Biker shorts', 'Gold hoops'],
     accessories: ['Sleek bun clips', 'Large tote bags', 'Minimalist jewelry'],
     hairstyles: ['Sleek low bun', 'Perfectly middle-parted straight hair'],
@@ -118,30 +143,34 @@ export const AESTHETICS: AestheticDetail[] = [
   'Baddie', 'E-Girl', 'Scene', 'Emo', 'Y2K', 'McBling', 'Dreamcore', 'Weirdcore', 'Spacecore',
   'Celestialcore', 'Mooncore', 'Stargazercore', 'Fairy Grunge',
   'Cybercore', 'Twee', 'Mob Wife', 'Gorpcore', 'Steampunk'
-].map(name => ({
-  id: name.toLowerCase().replace(/ /g, '-').replace(/[^a-z0-9-]/g, ''),
-  name: name as any,
-  description: `The beautiful and unique essence of ${name}.`,
-  overview: `The ${name} aesthetic is a vibrant cultural movement focused on self-expression and community.`,
-  personality: 'Unique, expressive, and passionate.',
-  colorPalette: ['#CCCCCC', '#999999', '#666666'],
-  fashion: ['Signature pieces', 'Statement items'],
-  accessories: ['Personalized charms', 'Iconic accents'],
-  hairstyles: ['Distinctive cuts', 'Bold colors'],
-  makeup: ['Experimental looks', 'Signature palettes'],
-  roomDecor: ['Mood-setting lighting', 'Curated collections'],
-  music: ['Community favorites'],
-  books: ['Influential literature'],
-  moviesTv: ['Cult classics'],
-  anime: ['Thematic series'],
-  games: ['Immersive worlds'],
-  dreamVacation: 'A destination that feels like home.',
-  hobbies: ['Creative expression', 'Community building'],
-  flowers: ['Symbolic blooms'],
-  drinks: ['Characteristic beverages'],
-  desserts: ['Signature sweets'],
-  favoriteSeason: 'All year round',
-  favoriteWeather: 'Atmospheric vibes',
-  quote: '"Be your own kind of beautiful."',
-  shoppingSuggestions: ['Local artisans', 'Depop', 'Independent boutiques', 'Curated marketplaces']
+].map(name => {
+  const id = name.toLowerCase().replace(/ /g, '-').replace(/[^a-z0-9-]/g, '');
+  const theme = AESTHETIC_THEMES[id] || 'vibrant';
+  return {
+    id,
+    name: name as any,
+    description: `The beautiful and unique essence of ${name}.`,
+    overview: `The ${name} aesthetic is a vibrant cultural movement focused on self-expression and community.`,
+    personality: 'Unique, expressive, and passionate.',
+    colorPalette: THEME_PALETTES[theme],
+    fashion: ['Signature pieces', 'Statement items'],
+    accessories: ['Personalized charms', 'Iconic accents'],
+    hairstyles: ['Distinctive cuts', 'Bold colors'],
+    makeup: ['Experimental looks', 'Signature palettes'],
+    roomDecor: ['Mood-setting lighting', 'Curated collections'],
+    music: ['Community favorites'],
+    books: ['Influential literature'],
+    moviesTv: ['Cult classics'],
+    anime: ['Thematic series'],
+    games: ['Immersive worlds'],
+    dreamVacation: 'A destination that feels like home.',
+    hobbies: ['Creative expression', 'Community building'],
+    flowers: ['Symbolic blooms'],
+    drinks: ['Characteristic beverages'],
+    desserts: ['Signature sweets'],
+    favoriteSeason: 'All year round',
+    favoriteWeather: 'Atmospheric vibes',
+    quote: '"Be your own kind of beautiful."',
+    shoppingSuggestions: ['Local artisans', 'Depop', 'Independent boutiques', 'Curated marketplaces']
+  };
 })));
