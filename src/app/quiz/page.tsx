@@ -20,11 +20,11 @@ export default function QuizPage() {
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isTransitioning, setIsTransitioning] = useState(false);
 
-  // Randomize 30 questions on mount
+  // Randomize 20 questions on mount for a faster session
   useEffect(() => {
-    // Shuffle and pick 30 unique questions
+    // Shuffle and pick 20 unique questions from the total pool of 234
     const shuffled = [...QUIZ_QUESTIONS].sort(() => 0.5 - Math.random());
-    setSessionQuestions(shuffled.slice(0, 30));
+    setSessionQuestions(shuffled.slice(0, 20));
   }, []);
 
   const handleStartQuiz = (e: React.FormEvent) => {
