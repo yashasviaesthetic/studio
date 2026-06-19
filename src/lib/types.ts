@@ -26,8 +26,11 @@ export interface AestheticDetail {
 export interface QuizQuestion {
   id: number;
   text: string;
+  type: 'text' | 'image';
   options: {
     text: string;
+    imageUrl?: string;
+    imageHint?: string;
     weights: Partial<Record<AestheticCategory, number>>;
   }[];
 }

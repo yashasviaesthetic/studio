@@ -2,28 +2,148 @@
 {
   "placeholderImages": [
     {
-      "id": "hero-aesthetic",
-      "description": "Dreamy aesthetic moodboard with soft pastel colors",
-      "imageUrl": "https://picsum.photos/seed/aesthetic-1/1200/800",
-      "imageHint": "dreamy pastel"
+      "id": "q3-a",
+      "description": "A pastel bedroom with bows, lace, soft lighting, and plush pillows",
+      "imageUrl": "https://picsum.photos/seed/q3a/600/600",
+      "imageHint": "pastel bedroom bows"
     },
     {
-      "id": "cottagecore",
-      "description": "Cottagecore aesthetic with flowers and soft sunlight",
-      "imageUrl": "https://picsum.photos/seed/cottage/400/600",
-      "imageHint": "flowers cottage"
+      "id": "q3-b",
+      "description": "A cozy wooden cottage bedroom with plants and warm blankets",
+      "imageUrl": "https://picsum.photos/seed/q3b/600/600",
+      "imageHint": "cozy cottage bedroom"
     },
     {
-      "id": "dark-academia",
-      "description": "Dark academia library with old books",
-      "imageUrl": "https://picsum.photos/seed/academia/400/600",
-      "imageHint": "dark library"
+      "id": "q3-c",
+      "description": "A luxurious beige modern bedroom with marble and gold accents",
+      "imageUrl": "https://picsum.photos/seed/q3c/600/600",
+      "imageHint": "luxury beige bedroom"
     },
     {
-      "id": "cyberpunk",
-      "description": "Cyberpunk neon city streets",
-      "imageUrl": "https://picsum.photos/seed/cyber/400/600",
-      "imageHint": "neon city"
+      "id": "q3-d",
+      "description": "A dark bedroom filled with books, candles, vintage furniture, and deep colors",
+      "imageUrl": "https://picsum.photos/seed/q3d/600/600",
+      "imageHint": "dark library bedroom"
+    },
+    {
+      "id": "q5-a",
+      "description": "Pink roses",
+      "imageUrl": "https://picsum.photos/seed/q5a/600/600",
+      "imageHint": "pink roses bouquet"
+    },
+    {
+      "id": "q5-b",
+      "description": "Colorful wildflowers",
+      "imageUrl": "https://picsum.photos/seed/q5b/600/600",
+      "imageHint": "wildflowers bouquet"
+    },
+    {
+      "id": "q5-c",
+      "description": "Lavender bouquet",
+      "imageUrl": "https://picsum.photos/seed/q5c/600/600",
+      "imageHint": "lavender bouquet"
+    },
+    {
+      "id": "q5-d",
+      "description": "White lilies",
+      "imageUrl": "https://picsum.photos/seed/q5d/600/600",
+      "imageHint": "white lilies bouquet"
+    },
+    {
+      "id": "q8-a",
+      "description": "A cute pastel dessert café",
+      "imageUrl": "https://picsum.photos/seed/q8a/600/600",
+      "imageHint": "pastel dessert cafe"
+    },
+    {
+      "id": "q8-b",
+      "description": "A rustic countryside café with wooden furniture",
+      "imageUrl": "https://picsum.photos/seed/q8b/600/600",
+      "imageHint": "rustic cottage cafe"
+    },
+    {
+      "id": "q8-c",
+      "description": "An elegant luxury café with marble tables",
+      "imageUrl": "https://picsum.photos/seed/q8c/600/600",
+      "imageHint": "luxury marble cafe"
+    },
+    {
+      "id": "q8-d",
+      "description": "A cozy bookstore café",
+      "imageUrl": "https://picsum.photos/seed/q8d/600/600",
+      "imageHint": "bookstore cafe cozy"
+    },
+    {
+      "id": "q11-a",
+      "description": "Ribbon cardigan, pleated skirt, Mary Jane shoes",
+      "imageUrl": "https://picsum.photos/seed/q11a/600/800",
+      "imageHint": "coquette fashion outfit"
+    },
+    {
+      "id": "q11-b",
+      "description": "Oversized sweater, long skirt, boots",
+      "imageUrl": "https://picsum.photos/seed/q11b/600/800",
+      "imageHint": "cottagecore fashion outfit"
+    },
+    {
+      "id": "q11-c",
+      "description": "Black layered gothic outfit with platform boots",
+      "imageUrl": "https://picsum.photos/seed/q11c/600/800",
+      "imageHint": "gothic fashion outfit"
+    },
+    {
+      "id": "q11-d",
+      "description": "Elegant beige blazer with tailored trousers",
+      "imageUrl": "https://picsum.photos/seed/q11d/600/800",
+      "imageHint": "old money fashion outfit"
+    },
+    {
+      "id": "q14-a",
+      "description": "A park filled with cherry blossoms",
+      "imageUrl": "https://picsum.photos/seed/q14a/1200/800",
+      "imageHint": "cherry blossoms park"
+    },
+    {
+      "id": "q14-b",
+      "description": "A peaceful forest trail",
+      "imageUrl": "https://picsum.photos/seed/q14b/1200/800",
+      "imageHint": "peaceful forest trail"
+    },
+    {
+      "id": "q14-c",
+      "description": "A moonlit lake beneath a starry sky",
+      "imageUrl": "https://picsum.photos/seed/q14c/1200/800",
+      "imageHint": "moonlit starry lake"
+    },
+    {
+      "id": "q14-d",
+      "description": "A crystal-clear ocean beach",
+      "imageUrl": "https://picsum.photos/seed/q14d/1200/800",
+      "imageHint": "crystal ocean beach"
+    },
+    {
+      "id": "q17-a",
+      "description": "Ballet flats with ribbons",
+      "imageUrl": "https://picsum.photos/seed/q17a/600/600",
+      "imageHint": "ballet flats ribbons"
+    },
+    {
+      "id": "q17-b",
+      "description": "Brown hiking boots",
+      "imageUrl": "https://picsum.photos/seed/q17b/600/600",
+      "imageHint": "brown hiking boots"
+    },
+    {
+      "id": "q17-c",
+      "description": "Chunky black platform boots",
+      "imageUrl": "https://picsum.photos/seed/q17c/600/600",
+      "imageHint": "black platform boots"
+    },
+    {
+      "id": "q17-d",
+      "description": "Classic leather loafers",
+      "imageUrl": "https://picsum.photos/seed/q17d/600/600",
+      "imageHint": "leather loafers classic"
     }
   ]
 }
